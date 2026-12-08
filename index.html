@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Bahasa Indonesia Kelas 8 - Iklan, Slogan, dan Poster | SMPS Nurul Fitri</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN untuk ikon modern -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah anak SMP & mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind & Styling Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        alam: {
+                            hijauMuda: '#dcfce7',
+                            hijauSegar: '#16a34a',
+                            hijauTua: '#14532d',
+                            kuningCerah: '#fef08a',
+                            kuningEmas: '#eab308',
+                            kuningHangat: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan dasar font agar besar dan nyaman dibaca siswa SMP */
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background 1.2s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, .font-judul {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tema Suasana Langit (Pagi, Senja, Malam) */
+        body.tema-pagi {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 100%);
+            color: #1e293b;
+        }
+        body.tema-senja {
+            background: linear-gradient(180deg, #fdba74 0%, #fde047 45%, #bbf7d0 100%);
+            color: #1e293b;
+        }
+        body.tema-malam {
+            background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 50%, #14532d 100%);
+            color: #f8fafc;
+        }
+
+        /* Penyesuaian kartu kaca (glassmorphism) sesuai tema waktu */
+        .kartu-konten {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 3px solid #86efac;
+            box-shadow: 0 10px 25px -5px rgba(20, 83, 45, 0.15);
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        body.tema-malam .kartu-konten {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: #facc15;
+            box-shadow: 0 10px 30px -5px rgba(250, 204, 21, 0.25);
+        }
+
+        /* Animasi Awan Bergerak */
+        @keyframes gerakAwan {
+            0% { transform: translateX(-15%); }
+            50% { transform: translateX(15%); }
+            100% { transform: translateX(-15%); }
+        }
+        .animasi-awan-1 { animation: gerakAwan 18s ease-in-out infinite; }
+        .animasi-awan-2 { animation: gerakAwan 24s ease-in-out infinite reverse; }
+
+        /* Animasi Bintang Berkedip (Malam) */
+        @keyframes kedipBintang {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .bintang-kedip { animation: kedipBintang 2.5s infinite ease-in-out; }
+
+        /* Animasi Matahari/Bulan Mengambang */
+        @keyframes melayang {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animasi-melayang { animation: melayang 4s ease-in-out infinite; }
+
+        /* Animasi Transisi Tab SPA */
+        .halaman-tab {
+            display: none;
+            animation: munculHalus 0.4s ease-out forwards;
+        }
+        .halaman-tab.aktif {
+            display: block;
+        }
+        @keyframes munculHalus {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Kartu Drag & Drop */
+        .item-drag {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            user-select: none;
+        }
+        .item-drag:active {
+            cursor: grabbing;
+            transform: scale(1.03);
+        }
+        .item-drag.terpilih-tap {
+            border-color: #eab308 !important;
+            background-color: #fef9c3 !important;
+            box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.4);
+            transform: scale(1.02);
+        }
+        .zona-drop {
+            transition: all 0.25s ease;
+            min-height: 220px;
+        }
+        .zona-drop.drag-over {
+            background-color: #fef08a !important;
+            border-color: #16a34a !important;
+            transform: scale(1.01);
+        }
+
+        /* Custom Scrollbar ramah anak */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #dcfce7; }
+        ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 999px; border: 2px solid #dcfce7; }
+        ::-webkit-scrollbar-thumb:hover { background: #15803d; }
+    </style>
+</head>
+<body class="tema-pagi min-h-screen flex flex-col justify-between relative">
+
+    <!-- =====================================================================
+         LATAR BELAKANG LANGIT & ALAM ANIMASI INTERAKTIF (PAGI / SENJA / MALAM)
+         ===================================================================== -->
+    <div id="langit-dekorasi" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Bintang-bintang (Hanya muncul saat mode Malam) -->
+        <div id="wadah-bintang" class="hidden">
+            <div class="bintang-kedip absolute top-10 left-[10%] text-yellow-200 text-xl">✦</div>
+            <div class="bintang-kedip absolute top-24 left-[25%] text-white text-sm" style="animation-delay: 0.5s;">★</div>
+            <div class="bintang-kedip absolute top-14 left-[48%] text-yellow-300 text-lg" style="animation-delay: 1.1s;">✦</div>
+            <div class="bintang-kedip absolute top-28 left-[72%] text-white text-base" style="animation-delay: 0.3s;">✦</div>
+            <div class="bintang-kedip absolute top-12 left-[88%] text-yellow-200 text-xl" style="animation-delay: 1.6s;">★</div>
+            <div class="bintang-kedip absolute top-40 left-[15%] text-yellow-100 text-sm" style="animation-delay: 0.9s;">✦</div>
+            <div class="bintang-kedip absolute top-36 left-[82%] text-white text-sm" style="animation-delay: 1.4s;">✦</div>
+        </div>
+
+        <!-- Matahari / Bulan SVG -->
+        <div id="benda-langit" class="animasi-melayang absolute top-20 right-6 md:right-16 transition-all duration-1000">
+            <!-- SVG Matahari Pagi/Senja -->
+            <svg id="svg-matahari" width="95" height="95" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="38" fill="#fef08a" opacity="0.5"/>
+                <circle cx="50" cy="50" r="28" fill="#facc15" stroke="#eab308" stroke-width="3"/>
+                <circle cx="42" cy="45" r="3" fill="#854d0e"/>
+                <circle cx="58" cy="45" r="3" fill="#854d0e"/>
+                <path d="M 43 55 Q 50 62 57 55" stroke="#854d0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <!-- SVG Bulan Sabit Malam -->
+            <svg id="svg-bulan" class="hidden" width="90" height="90" viewBox="0 0 100 100">
+                <path d="M60 15 A35 35 0 1 0 85 70 A28 28 0 1 1 60 15 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <!-- Awan Kartun Bergerak -->
+        <svg class="animasi-awan-1 absolute top-24 left-6 opacity-80 w-36 md:w-48" viewBox="0 0 200 80">
+            <path d="M30 60 H160 A20 20 0 0 0 160 20 A30 30 0 0 0 105 15 A25 25 0 0 0 60 25 A20 20 0 0 0 30 60 Z" fill="#ffffff"/>
+        </svg>
+        <svg class="animasi-awan-2 absolute top-40 right-1/4 opacity-65 w-32 md:w-44" viewBox="0 0 200 80">
+            <path d="M30 60 H160 A20 20 0 0 0 160 20 A30 30 0 0 0 105 15 A25 25 0 0 0 60 25 A20 20 0 0 0 30 60 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         HEADER & NAVIGASI UTAMA (SPA 6 MENU RAMAH ANAK)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-green-700 via-green-600 to-emerald-700 text-white shadow-lg border-b-4 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+            <!-- Baris Atas: Logo Sekolah & Pengontrol Suasana Waktu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-green-500/50">
+                <div class="flex items-center gap-3">
+                    <div class="bg-yellow-400 text-green-900 w-12 h-12 rounded-2xl flex items-center justify-center shadow-md border-2 border-white transform -rotate-3">
+                        <i class="fas fa-book-open-reader text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="bg-yellow-300 text-green-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Bahasa Indonesia • Kelas 8</span>
+                            <span class="text-yellow-200 text-sm font-bold hidden sm:inline">SMPS NURUL FITRI</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-wide text-white drop-shadow">
+                            Iklan, Slogan, dan Poster
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Tombol Pengubah Suasana Waktu (Pagi / Senja / Malam) -->
+                <div class="flex items-center gap-1.5 bg-green-900/60 p-1.5 rounded-2xl border border-green-400/40" role="group" aria-label="Pilih Suasana Latar">
+                    <span class="text-xs font-bold text-yellow-200 px-2 hidden md:inline"><i class="fas fa-cloud-sun mr-1"></i>Suasana:</span>
+                    <button onclick="ubahSuasana('pagi')" id="btn-suasana-pagi" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-yellow-400 text-green-950 shadow transition flex items-center gap-1.5">
+                        <i class="fas fa-sun"></i> <span>Pagi</span>
+                    </button>
+                    <button onclick="ubahSuasana('senja')" id="btn-suasana-senja" class="px-3 py-1.5 rounded-xl text-sm font-bold text-white hover:bg-green-700 transition flex items-center gap-1.5">
+                        <i class="fas fa-cloud-sun"></i> <span>Senja</span>
+                    </button>
+                    <button onclick="ubahSuasana('malam')" id="btn-suasana-malam" class="px-3 py-1.5 rounded-xl text-sm font-bold text-white hover:bg-green-700 transition flex items-center gap-1.5">
+                        <i class="fas fa-moon"></i> <span>Malam</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Baris Bawah: 6 Menu Navigasi Tab SPA -->
+            <nav class="pt-3 flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Menu Utama">
+                <button onclick="bukaTab('home')" data-tab="home" class="nav-btn aktif-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-yellow-400 text-green-950 shadow-md border-2 border-white transition transform hover:scale-105">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button onclick="bukaTab('tujuan')" data-tab="tujuan" class="nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition">
+                    <i class="fas fa-bullseye"></i> Tujuan Pembelajaran
+                </button>
+                <button onclick="bukaTab('materi')" data-tab="materi" class="nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition">
+                    <i class="fas fa-book"></i> Materi Lengkap
+                </button>
+                <button onclick="bukaTab('kuis')" data-tab="kuis" class="nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition">
+                    <i class="fas fa-list-check"></i> Kuis Interaktif (45)
+                </button>
+                <button onclick="bukaTab('dragdrop')" data-tab="dragdrop" class="nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition">
+                    <i class="fas fa-puzzle-piece"></i> Drag & Drop (30)
+                </button>
+                <button onclick="bukaTab('tentang')" data-tab="tentang" class="nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition">
+                    <i class="fas fa-user-tie"></i> Tentang
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         KONTEN UTAMA (6 HALAMAN TAB SINGLE PAGE APPLICATION)
+         ===================================================================== -->
+    <main class="relative z-10 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 md:py-8 flex-grow">
+
+        <!-- =================================================================
+             1. TAB HOME
+             ================================================================= -->
+        <section id="tab-home" class="halaman-tab aktif space-y-8">
+            <!-- Hero Banner dengan Ilustrasi Kartun Tradisional Edukatif -->
+            <div class="kartu-konten rounded-3xl p-6 md:p-10 overflow-hidden relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Teks Sambutan -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-green-100 border-2 border-green-500 text-green-800 px-4 py-1.5 rounded-full font-bold text-base">
+                            <i class="fas fa-seedling text-green-600"></i>
+                            <span>Selamat Datang, Siswa Hebat Kelas 8 SMPS Nurul Fitri!</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-900 leading-tight">
+                            Jelajahi Dunia Komunikasi Kreatif: <span class="text-yellow-600 underline decoration-green-500 decoration-4">Iklan, Slogan & Poster</span>
+                        </h2>
+                        <p class="text-lg md:text-xl text-slate-700 font-medium">
+                            Halo anak-anak hebat! Bersama Bapak <strong class="text-green-800">Adit Ardiansyah, S.Pd</strong>, mari kita belajar cara memahami, menganalisis, dan menciptakan pesan persuasif yang memikat, santun, dan bermanfaat bagi masyarakat.
+                        </p>
+                        
+                        <!-- Tombol Aksi Cepat -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="bukaTab('materi')" class="px-6 py-4 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold text-lg shadow-lg border-b-4 border-green-900 transition transform hover:-translate-y-1 flex items-center gap-3">
+                                <i class="fas fa-book-open text-yellow-300 text-xl"></i> Mulai Baca Materi
+                            </button>
+                            <button onclick="bukaTab('kuis')" class="px-6 py-4 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-green-950 font-bold text-lg shadow-lg border-b-4 border-yellow-600 transition transform hover:-translate-y-1 flex items-center gap-3">
+                                <i class="fas fa-trophy text-green-800 text-xl"></i> Uji Kemampuan (45 Kuis)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi SVG Kartun Edukatif Bernuansa Alam & Budaya Indonesia -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="bg-gradient-to-b from-sky-100 to-green-100 p-4 rounded-3xl border-4 border-yellow-400 shadow-inner w-full max-w-md">
+                            <svg viewBox="0 0 420 330" class="w-full h-auto rounded-2xl">
+                                <!-- Latar Pegunungan & Sawah Hijau -->
+                                <path d="M0 220 L110 110 L210 220 Z" fill="#15803d"/>
+                                <path d="M150 220 L280 95 L420 220 Z" fill="#166534"/>
+                                <path d="M0 210 Q210 185 420 210 L420 330 L0 330 Z" fill="#22c55e"/>
+                                <path d="M0 245 Q210 225 420 250 L420 330 L0 330 Z" fill="#16a34a"/>
+                                
+                                <!-- Papan Pengumuman Kayu Tradisional (Poster & Slogan) -->
+                                <rect x="235" y="135" width="14" height="145" rx="4" fill="#78350f"/>
+                                <rect x="365" y="135" width="14" height="145" rx="4" fill="#78350f"/>
+                                <path d="M220 135 L310 105 L395 135 Z" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                                <rect x="228" y="135" width="160" height="105" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="5"/>
+                                
+                                <!-- Mini Poster di Papan Kayu -->
+                                <rect x="240" y="146" width="65" height="82" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                                <circle cx="272" cy="170" r="14" fill="#facc15"/>
+                                <rect x="248" y="192" width="48" height="6" rx="3" fill="#15803d"/>
+                                <rect x="253" y="204" width="38" height="5" rx="2" fill="#16a34a"/>
+                                <rect x="248" y="214" width="48" height="6" rx="3" fill="#eab308"/>
+
+                                <!-- Mini Slogan di Papan Kayu -->
+                                <rect x="313" y="146" width="65" height="82" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+                                <text x="345" y="175" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">JAGA</text>
+                                <text x="345" y="191" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">ALAM</text>
+                                <text x="345" y="207" font-size="11" font-weight="bold" fill="#ca8a04" text-anchor="middle">KITA!</text>
+
+                                <!-- Karakter Siswa SMP Ramah (Berpeci/Hijab & Seragam Putih Biru/Pramuka) -->
+                                <!-- Badan -->
+                                <path d="M75 295 L85 215 Q115 205 145 215 L155 295 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <path d="M98 215 L115 245 L132 215" fill="#1d4ed8"/>
+                                <!-- Kepala -->
+                                <circle cx="115" cy="175" r="34" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+                                <!-- Peci Hitam Tradisional Indonesia -->
+                                <path d="M83 162 Q115 148 147 162 L144 140 Q115 132 86 140 Z" fill="#1e293b"/>
+                                <!-- Wajah Tersenyum -->
+                                <circle cx="104" cy="174" r="3.5" fill="#1e293b"/>
+                                <circle cx="126" cy="174" r="3.5" fill="#1e293b"/>
+                                <path d="M105 188 Q115 198 125 188" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <!-- Tangan Menunjuk Papan Poster -->
+                                <path d="M145 225 L205 190" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+                                <circle cx="208" cy="188" r="8" fill="#fed7aa"/>
+
+                                <!-- Bunga & Rumput Alam -->
+                                <circle cx="40" cy="295" r="7" fill="#facc15"/>
+                                <circle cx="195" cy="302" r="6" fill="#fef08a"/>
+                                <circle cx="385" cy="295" r="8" fill="#facc15"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Kartu Fitur Unggulan Media Pembelajaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div onclick="bukaTab('tujuan')" class="kartu-konten rounded-3xl p-6 cursor-pointer hover:border-yellow-400 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-4 border-2 border-green-400">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">Tujuan Jelas</h3>
+                    <p class="text-slate-600 text-base">Dilengkapi Capaian & Tujuan Pembelajaran Kurikulum Merdeka Fase D.</p>
+                </div>
+
+                <div onclick="bukaTab('materi')" class="kartu-konten rounded-3xl p-6 cursor-pointer hover:border-yellow-400 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-700 flex items-center justify-center text-2xl mb-4 border-2 border-yellow-400">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">Materi Mendalam</h3>
+                    <p class="text-slate-600 text-base">Pengertian, struktur, kaidah kebahasaan, hingga 9 contoh analisis lengkap.</p>
+                </div>
+
+                <div onclick="bukaTab('kuis')" class="kartu-konten rounded-3xl p-6 cursor-pointer hover:border-yellow-400 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-4 border-2 border-green-400">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">45 Soal Kuis</h3>
+                    <p class="text-slate-600 text-base">Latihan soal pilihan ganda interaktif lengkap dengan nilai & pembahasan.</p>
+                </div>
+
+                <div onclick="bukaTab('dragdrop')" class="kartu-konten rounded-3xl p-6 cursor-pointer hover:border-yellow-400 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-700 flex items-center justify-center text-2xl mb-4 border-2 border-yellow-400">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">30 Drag & Drop</h3>
+                    <p class="text-slate-600 text-base">Permainan seru mengelompokkan 30 contoh ke dalam Iklan, Slogan, atau Poster.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. TAB TUJUAN PEMBELAJARAN
+             ================================================================= -->
+        <section id="tab-tujuan" class="halaman-tab space-y-6">
+            <div class="kartu-konten rounded-3xl p-6 md:p-8">
+                <div class="flex items-center gap-4 border-b-2 border-green-200 pb-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-400 text-green-950 flex items-center justify-center text-2xl font-bold shadow">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold text-green-700 uppercase tracking-wider">Kurikulum Merdeka • Fase D (Kelas VIII)</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-green-900">Capaian & Tujuan Pembelajaran</h2>
+                    </div>
+                </div>
+
+                <!-- Kotak Capaian Pembelajaran (CP) -->
+                <div class="bg-gradient-to-r from-green-50 to-yellow-50 border-l-8 border-green-600 rounded-2xl p-6 mb-8 shadow-sm">
+                    <h3 class="text-xl font-bold text-green-900 mb-2 flex items-center gap-2">
+                        <i class="fas fa-award text-yellow-600"></i> Capaian Pembelajaran (CP) Elemen Membaca, Memirsa, dan Menulis:
+                    </h3>
+                    <p class="text-slate-800 text-lg leading-relaxed">
+                        Peserta didik mampu memahami informasi berupa gagasan, pikiran, pandangan, arahan, atau pesan dari teks visual dan audiovisual (seperti <strong>iklan, slogan, dan poster</strong>) untuk menemukan makna yang tersurat dan tersirat, mengevaluasi kualitas informasi, serta mampu menulis teks persuasif yang menarik, efektif, dan santun sesuai konteks budaya.
+                    </p>
+                </div>
+
+                <!-- 6 Tujuan Pembelajaran (TP) Spesifik -->
+                <h3 class="text-2xl font-bold text-green-900 mb-4">Setelah mempelajari modul interaktif ini, siswa diharapkan mampu:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-green-600 text-white font-bold flex items-center justify-center shrink-0 text-lg">1</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Mengidentifikasi Pengertian & Fungsi</h4>
+                            <p class="text-slate-700 text-base">Menjelaskan pengertian, fungsi sosial, serta tujuan komunikasi dari teks iklan, slogan, dan poster secara tepat.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-yellow-500 text-green-950 font-bold flex items-center justify-center shrink-0 text-lg">2</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Membedakan Karakteristik Ketiganya</h4>
+                            <p class="text-slate-700 text-base">Membandingkan persamaan dan perbedaan mendasar antara iklan, slogan, dan poster berdasarkan unsur kata, gambar, gerak, dan suara.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-green-600 text-white font-bold flex items-center justify-center shrink-0 text-lg">3</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Mengklasifikasikan Jenis-Jenis Iklan</h4>
+                            <p class="text-slate-700 text-base">Mengelompokkan berbagai jenis iklan berdasarkan isi (niaga, layanan masyarakat, pemberitahuan, permintaan) dan medianya.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-yellow-500 text-green-950 font-bold flex items-center justify-center shrink-0 text-lg">4</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Menganalisis Unsur & Struktur Teks</h4>
+                            <p class="text-slate-700 text-base">Menelaah unsur pembentuk komunikasi (sumber, pesan, media, penerima, efek, umpan balik) serta bagian-bagian struktur iklan.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-green-600 text-white font-bold flex items-center justify-center shrink-0 text-lg">5</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Menelaah Kaidah Kebahasaan</h4>
+                            <p class="text-slate-700 text-base">Menemukan penggunaan kalimat persuasif, kalimat imperatif (ajakan/perintah), rima puitis, dan diksi berkesan positif.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-200 rounded-2xl p-5 flex gap-4 items-start shadow-sm hover:border-green-500 transition">
+                        <span class="w-10 h-10 rounded-full bg-yellow-500 text-green-950 font-bold flex items-center justify-center shrink-0 text-lg">6</span>
+                        <div>
+                            <h4 class="font-bold text-green-900 text-lg mb-1">Mengevaluasi & Menyusun Pesan Efektif</h4>
+                            <p class="text-slate-700 text-base">Menyimpulkan pesan tersirat dalam iklan/slogan/poster serta melatih ketajaman klasifikasi melalui kuis dan permainan interaktif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. TAB MATERI LENGKAP (DENGAN SUB-TAB & 9 CONTOH ANALISIS)
+             ================================================================= -->
+        <section id="tab-materi" class="halaman-tab space-y-6">
+            <div class="kartu-konten rounded-3xl p-5 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-green-200 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-green-600 text-white flex items-center justify-center text-2xl shadow">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-green-900">Materi Lengkap & Contoh Analisis</h2>
+                            <p class="text-slate-600 text-base">Pilih topik materi di bawah ini untuk mempelajari setiap bagian secara mendalam:</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Sub-Tab Materi (5 Bagian Lengkap) -->
+                <div class="flex flex-wrap gap-2 mb-6 bg-green-100/80 p-2 rounded-2xl border border-green-300">
+                    <button onclick="bukaSubMateri('sub1')" id="btn-sub1" class="sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-green-700 text-white shadow transition">
+                        1. Pengertian & Perbedaan
+                    </button>
+                    <button onclick="bukaSubMateri('sub2')" id="btn-sub2" class="sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-white text-green-900 hover:bg-yellow-200 transition">
+                        2. Jenis-Jenis Iklan
+                    </button>
+                    <button onclick="bukaSubMateri('sub3')" id="btn-sub3" class="sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-white text-green-900 hover:bg-yellow-200 transition">
+                        3. Unsur & Struktur
+                    </button>
+                    <button onclick="bukaSubMateri('sub4')" id="btn-sub4" class="sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-white text-green-900 hover:bg-yellow-200 transition">
+                        4. Kaidah Kebahasaan
+                    </button>
+                    <button onclick="bukaSubMateri('sub5')" id="btn-sub5" class="sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-white text-green-900 hover:bg-yellow-200 transition">
+                        5. Galeri 9 Contoh & Analisis
+                    </button>
+                </div>
+
+                <!-- SUB-MATERI 1: PENGERTIAN, FUNGSI, DAN PERBEDAAN -->
+                <div id="sub1" class="konten-sub-materi space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Kartu Pengertian Iklan -->
+                        <div class="bg-green-50 border-2 border-green-400 rounded-2xl p-5">
+                            <div class="flex items-center gap-2 text-green-800 font-bold text-xl mb-2">
+                                <i class="fas fa-bullhorn text-green-600"></i> <h3>1. Pengertian Iklan</h3>
+                            </div>
+                            <p class="text-slate-700 text-base">
+                                <strong>Iklan</strong> adalah berita atau pesan untuk membujuk dan mendorong khalayak ramai agar tertarik pada barang dan jasa yang ditawarkan. Iklan juga dapat berupa pemberitahuan kepada khalayak mengenai suatu hal (misalnya iklan layanan masyarakat).
+                            </p>
+                            <div class="mt-3 bg-white p-3 rounded-xl border border-green-200 text-sm text-green-900">
+                                <strong>Ciri Utama:</strong> Menggabungkan <em>gambar, kata-kata, gerak, dan suara</em> (terutama di media elektronik/digital).
+                            </div>
+                        </div>
+
+                        <!-- Kartu Pengertian Slogan -->
+                        <div class="bg-yellow-50 border-2 border-yellow-400 rounded-2xl p-5">
+                            <div class="flex items-center gap-2 text-yellow-800 font-bold text-xl mb-2">
+                                <i class="fas fa-quote-left text-yellow-600"></i> <h3>2. Pengertian Slogan</h3>
+                            </div>
+                            <p class="text-slate-700 text-base">
+                                <strong>Slogan</strong> adalah perkataan atau kalimat pendek yang menarik, mencolok, dan mudah diingat untuk memberitahukan atau menjelaskan tujuan suatu ideologi golongan, organisasi, partai politik, maupun kampanye pendidikan/lingkungan.
+                            </p>
+                            <div class="mt-3 bg-white p-3 rounded-xl border border-yellow-200 text-sm text-yellow-900">
+                                <strong>Ciri Utama:</strong> Mengutamakan <em>kepadatan kata dan kekuatan makna</em> (sering kali tanpa gambar).
+                            </div>
+                        </div>
+
+                        <!-- Kartu Pengertian Poster -->
+                        <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5">
+                            <div class="flex items-center gap-2 text-emerald-800 font-bold text-xl mb-2">
+                                <i class="fas fa-image text-emerald-600"></i> <h3>3. Pengertian Poster</h3>
+                            </div>
+                            <p class="text-slate-700 text-base">
+                                <strong>Poster</strong> adalah plakat (kata-kata dan gambar) yang dipajang di tempat-tempat umum seperti dinding sekolah, balai desa, halte, atau majalah dinding untuk menyampaikan pengumuman, imbauan, atau informasi acara.
+                            </p>
+                            <div class="mt-3 bg-white p-3 rounded-xl border border-emerald-200 text-sm text-emerald-900">
+                                <strong>Ciri Utama:</strong> Mengandalkan <em>perpaduan desain gambar mencolok dan kata-kata singkat</em> di media cetak/pajang.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Perbandingan Visual -->
+                    <div class="bg-white rounded-2xl border-2 border-green-300 overflow-hidden shadow-sm">
+                        <div class="bg-green-700 text-white px-5 py-3 font-bold text-lg">
+                            <i class="fas fa-table mr-2 text-yellow-300"></i> Tabel Perbandingan Unsur Iklan, Slogan, dan Poster
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-base">
+                                <thead>
+                                    <tr class="bg-yellow-100 text-green-950 border-b-2 border-green-300">
+                                        <th class="p-4 font-bold">Jenis Teks</th>
+                                        <th class="p-4 font-bold text-center">Gambar</th>
+                                        <th class="p-4 font-bold text-center">Kata-Kata</th>
+                                        <th class="p-4 font-bold text-center">Gerak</th>
+                                        <th class="p-4 font-bold text-center">Suara</th>
+                                        <th class="p-4 font-bold">Fokus Utama</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-green-200">
+                                    <tr class="hover:bg-green-50">
+                                        <td class="p-4 font-bold text-green-800">IKLAN</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Ada</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Ada</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Ada*</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Ada*</td>
+                                        <td class="p-4">Menawarkan produk/jasa atau mengajak masyarakat bertindak.</td>
+                                    </tr>
+                                    <tr class="hover:bg-yellow-50">
+                                        <td class="p-4 font-bold text-yellow-700">SLOGAN</td>
+                                        <td class="p-4 text-center text-red-500 font-bold"><i class="fas fa-times-circle text-xl"></i> Tidak Wajib</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Utama</td>
+                                        <td class="p-4 text-center text-red-500 font-bold"><i class="fas fa-times-circle text-xl"></i> Tidak</td>
+                                        <td class="p-4 text-center text-amber-600 font-bold">Bisa diucapkan</td>
+                                        <td class="p-4">Membangkitkan semangat, prinsip, atau semboyan singkat.</td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="p-4 font-bold text-emerald-800">POSTER</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Utama</td>
+                                        <td class="p-4 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-xl"></i> Ada</td>
+                                        <td class="p-4 text-center text-red-500 font-bold"><i class="fas fa-times-circle text-xl"></i> Tidak</td>
+                                        <td class="p-4 text-center text-red-500 font-bold"><i class="fas fa-times-circle text-xl"></i> Tidak</td>
+                                        <td class="p-4">Menarik perhatian pembaca di ruang publik melalui visual & teks.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bg-slate-50 px-4 py-2 text-sm text-slate-600">
+                            *Catatan: Unsur gerak dan suara pada iklan terdapat pada iklan media elektronik (TV, radio, internet/video).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 2: JENIS-JENIS IKLAN -->
+                <div id="sub2" class="konten-sub-materi hidden space-y-6">
+                    <h3 class="text-2xl font-bold text-green-900">A. Jenis Iklan Berdasarkan Isinya</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white border-2 border-green-300 rounded-2xl p-5 shadow-sm">
+                            <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">1. Iklan Niaga / Komersial</span>
+                            <h4 class="text-xl font-bold text-green-900 mt-2 mb-1">Menawarkan Barang atau Jasa</h4>
+                            <p class="text-slate-700 text-base">Bertujuan memperoleh keuntungan ekonomi dengan mempromosikan produk makanan, minuman, pakaian, alat tulis, hingga jasa bimbingan belajar atau transportasi.</p>
+                            <p class="mt-2 text-sm bg-green-50 p-2.5 rounded-xl text-green-900"><strong>Contoh:</strong> Iklan Susu Segar Sehatku, Iklan Sepatu Sekolah Tangguh.</p>
+                        </div>
+
+                        <div class="bg-white border-2 border-yellow-400 rounded-2xl p-5 shadow-sm">
+                            <span class="bg-yellow-500 text-green-950 text-xs font-bold px-3 py-1 rounded-full">2. Iklan Layanan Masyarakat (ILM)</span>
+                            <h4 class="text-xl font-bold text-green-900 mt-2 mb-1">Kampanye Sosial & Kepedulian</h4>
+                            <p class="text-slate-700 text-base">Bersifat nonkomersial (tidak mencari untung). Bertujuan memberikan edukasi, kesadaran sosial, kesehatan, dan pelestarian lingkungan kepada masyarakat luas.</p>
+                            <p class="mt-2 text-sm bg-yellow-50 p-2.5 rounded-xl text-yellow-900"><strong>Contoh:</strong> Iklan Stop Perundungan (Bullying), Iklan Hemat Listrik & Air.</p>
+                        </div>
+
+                        <div class="bg-white border-2 border-emerald-300 rounded-2xl p-5 shadow-sm">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">3. Iklan Pemberitahuan / Pengumuman</span>
+                            <h4 class="text-xl font-bold text-green-900 mt-2 mb-1">Menyampaikan Informasi Penting</h4>
+                            <p class="text-slate-700 text-base">Bertujuan memberitahukan suatu peristiwa, kegiatan, perubahan alamat, berita dukacita, atau undangan reuni kepada khalayak tertentu.</p>
+                            <p class="mt-2 text-sm bg-emerald-50 p-2.5 rounded-xl text-emerald-900"><strong>Contoh:</strong> Pengumuman Lomba Cerdas Cermat Tingkat SMP se-Kabupaten.</p>
+                        </div>
+
+                        <div class="bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
+                            <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">4. Iklan Permintaan / Penawaran</span>
+                            <h4 class="text-xl font-bold text-green-900 mt-2 mb-1">Lowongan Kerja atau Jual-Beli Khusus</h4>
+                            <p class="text-slate-700 text-base">Berisi ajakan kerja sama, lowongan pekerjaan (permintaan tenaga kerja), atau penawaran jual-beli properti dan kendaraan yang sering dimuat di iklan baris/kolom.</p>
+                            <p class="mt-2 text-sm bg-amber-50 p-2.5 rounded-xl text-amber-900"><strong>Contoh:</strong> Dibutuhkan Segera Pustakawan Sekolah, Dijual Rumah Nyaman.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-green-900 pt-2">B. Jenis Iklan Berdasarkan Medianya</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-green-50 p-4 rounded-2xl border border-green-300">
+                            <h4 class="font-bold text-green-900 text-lg"><i class="fas fa-newspaper mr-2 text-green-700"></i>Media Cetak</h4>
+                            <p class="text-base text-slate-700 mt-1">Dimuat di koran, majalah, tabloid, brosur, dan selebaran. Mengandalkan teks dan gambar diam (iklan baris & iklan kolom).</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-2xl border border-yellow-300">
+                            <h4 class="font-bold text-yellow-900 text-lg"><i class="fas fa-tv mr-2 text-yellow-600"></i>Media Elektronik</h4>
+                            <p class="text-base text-slate-700 mt-1">Disiarkan melalui radio (hanya suara/audio) dan televisi (gabungan gambar bergerak, suara, dan teks).</p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-300">
+                            <h4 class="font-bold text-emerald-900 text-lg"><i class="fas fa-mobile-screen mr-2 text-emerald-700"></i>Media Digital / Daring</h4>
+                            <p class="text-base text-slate-700 mt-1">Ditampilkan di situs web, media sosial, mesin pencari, dan platform video dengan jangkauan interaktif.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 3: UNSUR & STRUKTUR IKLAN -->
+                <div id="sub3" class="konten-sub-materi hidden space-y-6">
+                    <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-green-900 mb-4"><i class="fas fa-network-wired mr-2 text-green-600"></i>6 Unsur Pembentuk Proses Komunikasi Iklan</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">1. Sumber (Pemasang)</span>
+                                <p class="text-base text-slate-700">Pihak yang berinisiatif dan mendanai pemasangan iklan (perusahaan, sekolah, pemerintah).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">2. Pesan</span>
+                                <p class="text-base text-slate-700">Informasi yang disampaikan kepada khalayak, baik secara verbal (kata) maupun nonverbal (gambar/musik).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">3. Media</span>
+                                <p class="text-base text-slate-700">Sarana atau saluran yang digunakan untuk menyebarkan pesan (TV, koran, poster, internet).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">4. Penerima (Khalayak)</span>
+                                <p class="text-base text-slate-700">Individu atau kelompok masyarakat yang menjadi sasaran pembaca/penonton iklan.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">5. Efek (Dampak)</span>
+                                <p class="text-base text-slate-700">Perubahan yang terjadi pada diri penerima setelah melihat iklan (perubahan sikap, minat beli, atau kesadaran).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-green-200 shadow-sm">
+                                <span class="font-bold text-green-700 text-lg">6. Umpan Balik (Feedback)</span>
+                                <p class="text-base text-slate-700">Tanggapan atau reaksi yang diberikan penerima kepada pemasang iklan (misalnya membeli produk atau mengikuti anjuran).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border-2 border-yellow-400 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-yellow-900 mb-4"><i class="fas fa-sitemap mr-2 text-yellow-600"></i>Struktur Penulisan Teks Iklan</h3>
+                        <ol class="space-y-3 text-base text-slate-800">
+                            <li class="bg-white p-3.5 rounded-xl border border-yellow-200">
+                                <strong class="text-green-800">1. Judul (Headline):</strong> Bagian paling menonjol di bagian atas dengan huruf besar/tebal untuk menarik perhatian dalam hitungan detik.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-yellow-200">
+                                <strong class="text-green-800">2. Subjudul (Subheadline):</strong> Kalimat pendukung di bawah judul yang menjelaskan keunggulan utama produk atau inti kampanye.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-yellow-200">
+                                <strong class="text-green-800">3. Tubuh Iklan (Body Copy):</strong> Uraian singkat mengenai manfaat, spesifikasi, atau alasan mengapa khalayak harus memilih produk/ajakan tersebut.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-yellow-200">
+                                <strong class="text-green-800">4. Justifikasi / Testimoni:</strong> Bukti kepercayaan seperti sertifikat halal, label BPOM, penghargaan, atau ulasan pelanggan.
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-yellow-200">
+                                <strong class="text-green-800">5. Ajakan Bertindak & Kontak (Call to Action):</strong> Informasi cara memesan, alamat lokasi, nomor telepon, atau laman web yang dapat dihubungi.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 4: KAIDAH KEBAHASAAN -->
+                <div id="sub4" class="konten-sub-materi hidden space-y-5">
+                    <h3 class="text-2xl font-bold text-green-900">Ciri & Kaidah Kebahasaan Iklan, Slogan, dan Poster</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white border-2 border-green-300 rounded-2xl p-5">
+                            <h4 class="font-bold text-green-800 text-xl mb-2"><i class="fas fa-heart text-red-500 mr-2"></i>1. Kalimat Persuasif (Membujuk)</h4>
+                            <p class="text-slate-700 text-base">Menggunakan kata-kata yang membujuk, meyakinkan, dan menggugah emosi pembaca secara halus tanpa memaksa.</p>
+                            <div class="mt-2 bg-green-50 p-3 rounded-xl text-sm text-green-950 font-semibold">
+                                Contoh: "Wujudkan prestasi gemilang dengan membaca buku setiap hari!"
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-yellow-400 rounded-2xl p-5">
+                            <h4 class="font-bold text-yellow-800 text-xl mb-2"><i class="fas fa-hand-point-right text-yellow-600 mr-2"></i>2. Kalimat Imperatif (Ajakan/Perintah)</h4>
+                            <p class="text-slate-700 text-base">Ditandai dengan kata ajakan seperti <em>ayo, mari, gunakanlah, jagalah, hindarilah, kunjungi</em>, dan sering diakhiri tanda seru (!).</p>
+                            <div class="mt-2 bg-yellow-50 p-3 rounded-xl text-sm text-yellow-950 font-semibold">
+                                Contoh: "Ayo pilah sampah plastik dan organik dari sekarang!"
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-emerald-300 rounded-2xl p-5">
+                            <h4 class="font-bold text-emerald-800 text-xl mb-2"><i class="fas fa-music text-emerald-600 mr-2"></i>3. Berima dan Puitis</h4>
+                            <p class="text-slate-700 text-base">Memiliki persamaan bunyi (rima) di akhir atau tengah kata sehingga enak didengar dan mudah dihafal oleh masyarakat.</p>
+                            <div class="mt-2 bg-emerald-50 p-3 rounded-xl text-sm text-emerald-950 font-semibold">
+                                Contoh: "Sekolah bersih, belajar pun jernih!" / "Sekali merdeka, tetap merdeka!"
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-green-300 rounded-2xl p-5">
+                            <h4 class="font-bold text-green-800 text-xl mb-2"><i class="fas fa-smile-beam text-green-600 mr-2"></i>4. Berkesan Positif & Santun</h4>
+                            <p class="text-slate-700 text-base">Menonjolkan keunggulan produk atau nilai kebaikan tanpa menjelek-jelekkan pihak atau produk pesaing lain.</p>
+                            <div class="mt-2 bg-green-50 p-3 rounded-xl text-sm text-green-950 font-semibold">
+                                Contoh: "Madu Hutan Asli Nusantara, manis alami penambah stamina keluarga."
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-yellow-400 rounded-2xl p-5">
+                            <h4 class="font-bold text-yellow-800 text-xl mb-2"><i class="fas fa-compress-arrows-alt text-yellow-600 mr-2"></i>5. Ringkas, Padat, dan Jelas</h4>
+                            <p class="text-slate-700 text-base">Tidak bertele-tele. Langsung menuju inti pesan agar dapat dipahami dalam waktu singkat oleh orang yang melintas.</p>
+                            <div class="mt-2 bg-yellow-50 p-3 rounded-xl text-sm text-yellow-950 font-semibold">
+                                Contoh: "Buku adalah jendela dunia."
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-emerald-300 rounded-2xl p-5">
+                            <h4 class="font-bold text-emerald-800 text-xl mb-2"><i class="fas fa-users text-emerald-600 mr-2"></i>6. Kata Ganti Orang Pertama / Kedua</h4>
+                            <p class="text-slate-700 text-base">Menggunakan kata <em>kami, kita</em> (mewakili pembuat iklan/kebersamaan) atau <em>Anda, kamu, sahabat</em> (menyapa pembaca secara akrab).</p>
+                            <div class="mt-2 bg-emerald-50 p-3 rounded-xl text-sm text-emerald-950 font-semibold">
+                                Contoh: "Masa depan bumi ada di tangan kita bersama."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 5: GALERI 9 CONTOH NYATA & ANALISISNYA -->
+                <div id="sub5" class="konten-sub-materi hidden space-y-8">
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded-r-2xl text-yellow-950 font-semibold">
+                        <i class="fas fa-lightbulb text-yellow-600 mr-2"></i> Pelajari 9 contoh nyata di bawah ini (3 Iklan, 3 Slogan, dan 3 Poster) beserta bedah analisis struktur dan kebahasaannya!
+                    </div>
+
+                    <!-- KELOMPOK A: 3 CONTOH IKLAN -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-900 mb-4 flex items-center gap-2">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-xl text-base">Bagian A</span> 3 Contoh Iklan & Analisisnya
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Contoh Iklan 1 -->
+                            <div class="bg-white border-2 border-green-400 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+                                <div class="bg-gradient-to-br from-green-600 to-emerald-700 text-white p-5 text-center">
+                                    <span class="bg-yellow-300 text-green-950 text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">Iklan Niaga</span>
+                                    <h4 class="text-2xl font-bold mt-2 text-yellow-200">"TAS RANSEL NUSANTARA"</h4>
+                                    <p class="text-sm italic mt-1">Kuat Menemani Langkah Prestasimu!</p>
+                                    <div class="my-3 bg-white/15 rounded-xl p-3 text-sm text-left">
+                                        ✓ Bahan kanvas anti-air & ringan<br>
+                                        ✓ Jahitan ganda tahan beban buku berat<br>
+                                        ✓ Diskon 25% khusus pelajar SMP!
+                                    </div>
+                                    <p class="text-xs bg-yellow-400 text-green-950 font-bold py-1.5 px-3 rounded-lg">Kunjungi Toko Karya Pelajar • WA: 0812-3456-7890</p>
+                                </div>
+                                <div class="p-4 bg-green-50 text-sm text-slate-800 space-y-1.5">
+                                    <p><strong>• Jenis:</strong> Iklan Niaga / Komersial.</p>
+                                    <p><strong>• Sasaran:</strong> Pelajar SMP dan orang tua.</p>
+                                    <p><strong>• Kaidah Bahasa:</strong> Menggunakan kata ganti <em>-mu</em> (langkah prestasimu), kalimat imperatif (<em>Kunjungi...</em>), dan diksi positif (<em>kuat, ringan</em>).</p>
+                                </div>
+                            </div>
+
+                            <!-- Contoh Iklan 2 -->
+                            <div class="bg-white border-2 border-yellow-400 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+                                <div class="bg-gradient-to-br from-amber-500 to-yellow-600 text-white p-5 text-center">
+                                    <span class="bg-green-900 text-yellow-200 text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">Iklan Layanan Masyarakat</span>
+                                    <h4 class="text-2xl font-bold mt-2 text-white">"MATIKAN KERAN, SELAMATKAN MASA DEPAN"</h4>
+                                    <p class="text-sm italic mt-1">Setetes air sangat berarti saat musim kemarau.</p>
+                                    <div class="my-3 bg-black/15 rounded-xl p-3 text-sm text-left">
+                                        • Tutup rapat keran setelah berwudu & mencuci tangan.<br>
+                                        • Laporkan segera jika ada pipa sekolah yang bocor.
+                                    </div>
+                                    <p class="text-xs bg-white text-amber-900 font-bold py-1.5 px-3 rounded-lg">Pesan Peduli Lingkungan • Dinas Lingkungan Hidup</p>
+                                </div>
+                                <div class="p-4 bg-yellow-50 text-sm text-slate-800 space-y-1.5">
+                                    <p><strong>• Jenis:</strong> Iklan Layanan Masyarakat (Nonkomersial).</p>
+                                    <p><strong>• Pesan Tersirat:</strong> Mengajak masyarakat membiasakan perilaku hemat air demi mencegah krisis air bersih.</p>
+                                    <p><strong>• Kaidah Bahasa:</strong> Kalimat imperatif (<em>Matikan, Tutup, Laporkan</em>) yang tegas dan persuasif.</p>
+                                </div>
+                            </div>
+
+                            <!-- Contoh Iklan 3 -->
+                            <div class="bg-white border-2 border-emerald-400 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+                                <div class="bg-gradient-to-br from-teal-600 to-green-700 text-white p-5 text-center">
+                                    <span class="bg-yellow-300 text-green-950 text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">Iklan Pemberitahuan</span>
+                                    <h4 class="text-2xl font-bold mt-2 text-yellow-200">"FESTIVAL LITERASI & BAZAR BUKU"</h4>
+                                    <p class="text-sm italic mt-1">Rayakan Bulan Bahasa Bersama SMPS Nurul Fitri!</p>
+                                    <div class="my-3 bg-white/15 rounded-xl p-3 text-sm text-left">
+                                        📅 Sabtu, 28 Oktober 2026<br>
+                                        ⏰ Pukul 08.00 – 14.00 WIB<br>
+                                        📍 Aula Utama SMPS Nurul Fitri
+                                    </div>
+                                    <p class="text-xs bg-yellow-400 text-green-950 font-bold py-1.5 px-3 rounded-lg">Gratis untuk Seluruh Siswa & Wali Murid!</p>
+                                </div>
+                                <div class="p-4 bg-emerald-50 text-sm text-slate-800 space-y-1.5">
+                                    <p><strong>• Jenis:</strong> Iklan Pemberitahuan / Pengumuman Kegiatan.</p>
+                                    <p><strong>• Unsur Penting:</strong> Mencantumkan waktu, tanggal, tempat, dan sasaran acara secara jelas.</p>
+                                    <p><strong>• Kaidah Bahasa:</strong> Singkat, informatif, dan mengajak partisipasi aktif warga sekolah.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KELOMPOK B: 3 CONTOH SLOGAN -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-900 mb-4 flex items-center gap-2">
+                            <span class="bg-yellow-500 text-green-950 px-3 py-1 rounded-xl text-base">Bagian B</span> 3 Contoh Slogan & Analisisnya
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Slogan 1 -->
+                            <div class="bg-white border-2 border-green-300 rounded-3xl p-5 shadow-sm">
+                                <span class="text-xs font-bold bg-green-100 text-green-800 px-3 py-1 rounded-full">Slogan Pendidikan</span>
+                                <blockquote class="my-4 p-4 bg-green-700 text-yellow-300 font-judul text-2xl text-center rounded-2xl shadow">
+                                    “Tiada Hari Tanpa Prestasi, Tiada Ilmu Tanpa Budi Pekerti.”
+                                </blockquote>
+                                <p class="text-sm text-slate-700"><strong>Analisis:</strong> Memiliki rima akhir <em>-ti</em> yang harmonis. Mengandung makna mendalam bahwa kepintaran akademik harus diimbangi dengan akhlak mulia.</p>
+                            </div>
+
+                            <!-- Slogan 2 -->
+                            <div class="bg-white border-2 border-yellow-400 rounded-3xl p-5 shadow-sm">
+                                <span class="text-xs font-bold bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Slogan Lingkungan</span>
+                                <blockquote class="my-4 p-4 bg-yellow-400 text-green-950 font-judul text-2xl text-center rounded-2xl shadow">
+                                    “Satu Pohon Ditanam Hari Ini, Sejuta Napas Segar Esok Hari.”
+                                </blockquote>
+                                <p class="text-sm text-slate-700"><strong>Analisis:</strong> Menggunakan perbandingan kontras (<em>satu pohon</em> vs <em>sejuta napas</em>) yang puitis untuk menggugah kesadaran penghijauan.</p>
+                            </div>
+
+                            <!-- Slogan 3 -->
+                            <div class="bg-white border-2 border-emerald-300 rounded-3xl p-5 shadow-sm">
+                                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Slogan Kesehatan</span>
+                                <blockquote class="my-4 p-4 bg-emerald-700 text-white font-judul text-2xl text-center rounded-2xl shadow">
+                                    “Tubuh Sehat Jiwa Kuat, Belajar Pun Makin Semangat!”
+                                </blockquote>
+                                <p class="text-sm text-slate-700"><strong>Analisis:</strong> Kalimat pendek berima (<em>kuat - semangat</em>) yang mudah diucapkan secara serempak sebagai yel-yel motivasi kesehatan siswa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KELOMPOK C: 3 CONTOH POSTER -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-900 mb-4 flex items-center gap-2">
+                            <span class="bg-emerald-600 text-white px-3 py-1 rounded-xl text-base">Bagian C</span> 3 Contoh Poster & Analisisnya
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Poster 1 -->
+                            <div class="bg-white border-2 border-green-400 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                                <div class="border-4 border-dashed border-green-500 rounded-2xl p-4 bg-green-50 text-center">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-green-700">Poster Edukasi Sekolah</span>
+                                    <div class="my-2 text-4xl text-green-600"><i class="fas fa-handshake-angle"></i></div>
+                                    <h4 class="text-xl font-extrabold text-green-950">STOP PERUNDUNGAN!</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Jadilah sahabat yang merangkul, bukan lawan yang memukul. Ciptakan sekolah aman dan nyaman!</p>
+                                </div>
+                                <div class="mt-3 text-sm text-slate-700">
+                                    <strong>Analisis:</strong> Memadukan ikon visual jabat tangan (simbol persahabatan) dan tipografi tegas untuk dipasang di mading sekolah.
+                                </div>
+                            </div>
+
+                            <!-- Poster 2 -->
+                            <div class="bg-white border-2 border-yellow-400 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                                <div class="border-4 border-dashed border-yellow-500 rounded-2xl p-4 bg-yellow-50 text-center">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-yellow-800">Poster Kebersihan</span>
+                                    <div class="my-2 text-4xl text-yellow-600"><i class="fas fa-recycle"></i></div>
+                                    <h4 class="text-xl font-extrabold text-green-950">PILAH SAMPAHMU!</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Hijau untuk Organik • Kuning untuk Anorganik. Kebersihan sebagian dari iman.</p>
+                                </div>
+                                <div class="mt-3 text-sm text-slate-700">
+                                    <strong>Analisis:</strong> Mengandalkan kode warna visual (hijau & kuning) serta instruksi singkat agar mudah dipahami siswa saat membuang sampah.
+                                </div>
+                            </div>
+
+                            <!-- Poster 3 -->
+                            <div class="bg-white border-2 border-emerald-400 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                                <div class="border-4 border-dashed border-emerald-500 rounded-2xl p-4 bg-emerald-50 text-center">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Poster Kegiatan</span>
+                                    <div class="my-2 text-4xl text-emerald-600"><i class="fas fa-microphone-lines"></i></div>
+                                    <h4 class="text-xl font-extrabold text-green-950">LOMBA BACA PUISI</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Tunjukkan bakat sastramu! Pendaftaran di Ruang OSIS paling lambat Jumat ini.</p>
+                                </div>
+                                <div class="mt-3 text-sm text-slate-700">
+                                    <strong>Analisis:</strong> Poster pengumuman kegiatan ekstrakurikuler yang memadukan ilustrasi mikrofon dengan informasi tempat pendaftaran.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. TAB KUIS INTERAKTIF (45 SOAL LENGKAP)
+             ================================================================= -->
+        <section id="tab-kuis" class="halaman-tab space-y-6">
+            <div class="kartu-konten rounded-3xl p-5 md:p-8">
+                <!-- Header Kuis -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-green-200 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-400 text-green-950 flex items-center justify-center text-2xl shadow">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-green-900">Kuis Interaktif (45 Soal)</h2>
+                            <p class="text-slate-600 text-base">Jawablah ke-45 soal berikut dengan teliti! Klik nomor soal untuk berpindah cepat.</p>
+                        </div>
+                    </div>
+
+                    <!-- Statistik Progres & Kontrol -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="bg-green-100 border-2 border-green-400 px-4 py-2 rounded-2xl font-bold text-green-900">
+                            Terjawab: <span id="kuis-terjawab" class="text-green-700">0</span> / 45
+                        </div>
+                        <button onclick="selesaikanKuis()" id="btn-selesai-kuis" class="px-5 py-2.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold shadow border-b-4 border-green-900 transition">
+                            <i class="fas fa-check-double mr-1"></i> Selesai & Lihat Nilai
+                        </button>
+                        <button onclick="ulangiKuis()" class="px-4 py-2.5 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-green-950 font-bold shadow border-b-4 border-yellow-600 transition">
+                            <i class="fas fa-rotate-right mr-1"></i> Ulangi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Hasil Skor (Muncul setelah selesai kuis) -->
+                <div id="panel-hasil-kuis" class="hidden mb-6 bg-gradient-to-r from-green-700 to-emerald-700 text-white rounded-3xl p-6 shadow-lg border-4 border-yellow-400">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 text-center md:text-left">
+                            <span class="bg-yellow-400 text-green-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Hasil Evaluasi Kuis</span>
+                            <h3 class="text-3xl font-bold" id="judul-predikat-kuis">Luar Biasa!</h3>
+                            <p class="text-green-100 text-lg" id="deskripsi-hasil-kuis">Kamu berhasil menjawab dengan sangat baik.</p>
+                            <p class="text-sm text-yellow-200"><i class="fas fa-info-circle mr-1"></i> Pembahasan jawaban benar dan salah kini ditampilkan di setiap nomor soal di bawah ini.</p>
+                        </div>
+                        <div class="bg-white text-green-950 rounded-3xl px-8 py-5 text-center shadow-inner border-4 border-yellow-300 shrink-0">
+                            <div class="text-sm font-bold uppercase text-slate-500">Nilai Akhir</div>
+                            <div class="text-5xl font-extrabold text-green-700" id="skor-akhir-kuis">100</div>
+                            <div class="text-sm font-bold text-slate-700 mt-1">Benar: <span id="jumlah-benar-kuis">45</span> / 45</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Navigasi 45 Nomor Soal -->
+                <div class="mb-6 bg-green-50 p-4 rounded-2xl border border-green-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-bold text-green-900">Navigasi Nomor Soal (1 – 45):</span>
+                        <div class="flex items-center gap-3 text-xs font-bold">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-400 inline-block"></span> Belum</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-yellow-400 inline-block"></span> Dijawab</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-green-600 inline-block"></span> Aktif</span>
+                        </div>
+                    </div>
+                    <div id="grid-nomor-kuis" class="grid grid-cols-9 sm:grid-cols-15 gap-1.5">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Area Soal Aktif -->
+                <div id="wadah-soal-aktif" class="bg-white border-2 border-green-300 rounded-3xl p-6 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-green-700 text-white font-bold px-4 py-1.5 rounded-xl text-base" id="label-nomor-soal">Soal 1 dari 45</span>
+                        <span class="text-sm font-bold text-yellow-700 bg-yellow-100 px-3 py-1 rounded-xl" id="kategori-soal-aktif">Kategori: Pengertian</span>
+                    </div>
+
+                    <p id="teks-pertanyaan-kuis" class="text-xl font-bold text-slate-900 leading-relaxed">
+                        Memuat pertanyaan...
+                    </p>
+
+                    <!-- Pilihan Jawaban A, B, C, D -->
+                    <div id="wadah-pilihan-kuis" class="space-y-3">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+
+                    <!-- Kotak Pembahasan (Muncul setelah tombol Selesai diklik) -->
+                    <div id="kotak-pembahasan-kuis" class="hidden bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-2xl text-emerald-950">
+                        <div class="font-bold mb-1"><i class="fas fa-lightbulb text-yellow-600 mr-1"></i> Pembahasan:</div>
+                        <p id="teks-pembahasan-kuis" class="text-base"></p>
+                    </div>
+
+                    <!-- Tombol Sebelumnya & Selanjutnya -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                        <button onclick="navigasiSoal(-1)" id="btn-prev-soal" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button onclick="navigasiSoal(1)" id="btn-next-soal" class="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold transition flex items-center gap-2">
+                            Selanjutnya <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. TAB DRAG AND DROP (30 PILIHAN DALAM 3 RONDE @10 ITEM)
+             ================================================================= -->
+        <section id="tab-dragdrop" class="halaman-tab space-y-6">
+            <div class="kartu-konten rounded-3xl p-5 md:p-8">
+                <!-- Header Drag & Drop -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-green-200 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-green-600 text-white flex items-center justify-center text-2xl shadow">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-green-900">Permainan Drag & Drop (30 Pilihan)</h2>
+                            <p class="text-slate-600 text-base">Kelompokkan ke-30 pernyataan/contoh teks ke kotak <strong>IKLAN</strong>, <strong>SLOGAN</strong>, atau <strong>POSTER</strong>!</p>
+                        </div>
+                    </div>
+
+                    <!-- Total Skor & Pilih Ronde -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="bg-yellow-100 border-2 border-yellow-500 px-4 py-2 rounded-2xl font-bold text-green-950">
+                            Total Benar: <span id="dd-total-benar" class="text-green-700 text-xl">0</span> / 30
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Petunjuk Ramah HP & Laptop -->
+                <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-base text-green-950">
+                        <i class="fas fa-hand-pointer text-yellow-600 mr-2"></i>
+                        <strong>Cara Bermain:</strong> Seret kartu ke kotak kategori yang tepat, <em>atau</em> <strong>ketuk/klik kartu</strong> lalu <strong>ketuk/klik kotak tujuan</strong> (sangat mudah di HP!).
+                    </p>
+                    <!-- Tombol Pilih Ronde 1, 2, 3 (Masing-masing 10 item = Total 30 item) -->
+                    <div class="flex gap-2">
+                        <button onclick="gantiRondeDD(0)" id="btn-ronde-0" class="px-4 py-2 rounded-xl font-bold text-sm bg-green-700 text-white shadow">Ronde 1 (1–10)</button>
+                        <button onclick="gantiRondeDD(1)" id="btn-ronde-1" class="px-4 py-2 rounded-xl font-bold text-sm bg-white border border-green-400 text-green-900">Ronde 2 (11–20)</button>
+                        <button onclick="gantiRondeDD(2)" id="btn-ronde-2" class="px-4 py-2 rounded-xl font-bold text-sm bg-white border border-green-400 text-green-900">Ronde 3 (21–30)</button>
+                    </div>
+                </div>
+
+                <!-- Bank Kartu Item yang Belum Ditempatkan -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-green-900"><i class="fas fa-layer-group mr-1 text-yellow-600"></i> Bank Kartu Pernyataan (<span id="judul-ronde-aktif">Ronde 1</span>):</h3>
+                        <div class="flex gap-2">
+                            <button onclick="cekJawabanRondeDD()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-green-950 font-bold text-sm shadow border-b-2 border-yellow-600">
+                                <i class="fas fa-check-circle mr-1"></i> Cek Jawaban Ronde Ini
+                            </button>
+                            <button onclick="resetRondeDD()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">
+                                <i class="fas fa-undo mr-1"></i> Reset Ronde
+                            </button>
+                        </div>
+                    </div>
+                    <div id="bank-kartu-dd" ondragover="izinkanDrop(event)" ondrop="lepasKeBank(event)" class="min-h-[110px] bg-slate-100/90 border-2 border-dashed border-slate-400 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Kartu item di-render oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- 3 Kotak Target Kategori (IKLAN, SLOGAN, POSTER) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- Kotak Target 1: IKLAN -->
+                    <div onclick="klikZonaDrop('iklan')" ondragover="izinkanDrop(event)" ondragleave="keluarDrag(event)" ondrop="lepasKeZona(event, 'iklan')" data-kategori="iklan" class="zona-drop bg-green-50 border-4 border-green-500 rounded-3xl p-4 flex flex-col">
+                        <div class="bg-green-600 text-white rounded-2xl p-3 text-center mb-3 shadow">
+                            <i class="fas fa-bullhorn text-2xl text-yellow-300"></i>
+                            <h4 class="text-xl font-bold">KATEGORI IKLAN</h4>
+                            <p class="text-xs text-green-100">Penawaran barang/jasa & layanan masyarakat</p>
+                        </div>
+                        <div id="zona-iklan" class="space-y-2.5 flex-grow"></div>
+                    </div>
+
+                    <!-- Kotak Target 2: SLOGAN -->
+                    <div onclick="klikZonaDrop('slogan')" ondragover="izinkanDrop(event)" ondragleave="keluarDrag(event)" ondrop="lepasKeZona(event, 'slogan')" data-kategori="slogan" class="zona-drop bg-yellow-50 border-4 border-yellow-400 rounded-3xl p-4 flex flex-col">
+                        <div class="bg-yellow-400 text-green-950 rounded-2xl p-3 text-center mb-3 shadow">
+                            <i class="fas fa-quote-left text-2xl text-green-800"></i>
+                            <h4 class="text-xl font-bold">KATEGORI SLOGAN</h4>
+                            <p class="text-xs text-green-900">Semboyan singkat, padat, & membangkitkan semangat</p>
+                        </div>
+                        <div id="zona-slogan" class="space-y-2.5 flex-grow"></div>
+                    </div>
+
+                    <!-- Kotak Target 3: POSTER -->
+                    <div onclick="klikZonaDrop('poster')" ondragover="izinkanDrop(event)" ondragleave="keluarDrag(event)" ondrop="lepasKeZona(event, 'poster')" data-kategori="poster" class="zona-drop bg-emerald-50 border-4 border-emerald-500 rounded-3xl p-4 flex flex-col">
+                        <div class="bg-emerald-600 text-white rounded-2xl p-3 text-center mb-3 shadow">
+                            <i class="fas fa-image text-2xl text-yellow-300"></i>
+                            <h4 class="text-xl font-bold">KATEGORI POSTER</h4>
+                            <p class="text-xs text-emerald-100">Plakat visual & kata-kata di ruang publik</p>
+                        </div>
+                        <div id="zona-poster" class="space-y-2.5 flex-grow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. TAB TENTANG PENGEMBANG & INFORMASI APLIKASI
+             ================================================================= -->
+        <section id="tab-tentang" class="halaman-tab space-y-6">
+            <div class="kartu-konten rounded-3xl p-6 md:p-10">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Avatar Ilustrasi Guru -->
+                    <div class="md:col-span-4 flex flex-col items-center text-center">
+                        <div class="w-44 h-44 rounded-full bg-gradient-to-tr from-green-600 to-yellow-400 p-2 shadow-xl mb-4">
+                            <div class="w-full h-full rounded-full bg-green-50 flex items-center justify-center overflow-hidden">
+                                <svg viewBox="0 0 160 160" class="w-36 h-36">
+                                    <circle cx="80" cy="60" r="32" fill="#fed7aa"/>
+                                    <path d="M48 48 Q80 32 112 48 L108 28 Q80 20 52 28 Z" fill="#1e293b"/>
+                                    <circle cx="70" cy="58" r="3" fill="#1e293b"/>
+                                    <circle cx="90" cy="58" r="3" fill="#1e293b"/>
+                                    <path d="M70 72 Q80 80 90 72" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    <path d="M32 150 L45 100 Q80 90 115 100 L128 150 Z" fill="#15803d"/>
+                                    <path d="M68 100 L80 125 L92 100" fill="#fef08a"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="bg-yellow-400 text-green-950 font-extrabold px-4 py-1 rounded-full text-sm uppercase">Pengembang Media</span>
+                        <h3 class="text-2xl font-bold text-green-900 mt-2">Adit Ardiansyah, S.Pd</h3>
+                        <p class="text-green-700 font-bold">Guru Bahasa Indonesia</p>
+                        <p class="text-slate-600 font-semibold">SMPS NURUL FITRI</p>
+                    </div>
+
+                    <!-- Informasi Lengkap Media Pembelajaran -->
+                    <div class="md:col-span-8 space-y-4">
+                        <h2 class="text-3xl font-bold text-green-900 border-b-2 border-green-200 pb-3">
+                            Tentang Media Pembelajaran Interaktif
+                        </h2>
+                        <p class="text-slate-700 text-lg">
+                            Media pembelajaran berbasis web ini dirancang khusus untuk mendukung proses belajar mengajar mata pelajaran <strong>Bahasa Indonesia Kelas VIII (Fase D)</strong> di <strong>SMPS Nurul Fitri</strong> pada materi <em>Teks Iklan, Slogan, dan Poster</em>.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-green-50 p-4 rounded-2xl border border-green-300">
+                                <h4 class="font-bold text-green-900 mb-1"><i class="fas fa-school mr-2 text-green-600"></i>Identitas Sekolah</h4>
+                                <p class="text-base text-slate-700">SMPS Nurul Fitri — Kurikulum Merdeka Fase D (SMP Kelas 8).</p>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-2xl border border-yellow-300">
+                                <h4 class="font-bold text-yellow-900 mb-1"><i class="fas fa-laptop-code mr-2 text-yellow-600"></i>Pendekatan Desain</h4>
+                                <p class="text-base text-slate-700">Single Page Application (SPA) ramah anak, responsif di ponsel maupun komputer, dengan latar suasana alam dinamis.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-2xl text-emerald-950 text-base">
+                            <strong>Pesan Guru:</strong> “Belajar bahasa bukan sekadar menghafal teori, melainkan melatih kepekaan berpikir kritis dan kemampuan menyampaikan gagasan baik kepada sesama. Teruslah berkarya, siswa-siswi SMPS Nurul Fitri!”
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         KOTAK PESAN NOTIFIKASI KUSTOM (PENGGANTI ALERT BROWSER)
+         ===================================================================== -->
+    <div id="kotak-pesan-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-green-900 text-white px-5 py-4 rounded-2xl shadow-2xl border-2 border-yellow-400 flex items-center gap-3 transition-all">
+        <i id="ikon-toast" class="fas fa-info-circle text-yellow-300 text-2xl"></i>
+        <p id="teks-toast" class="text-base font-semibold"></p>
+    </div>
+
+    <!-- =====================================================================
+         FOOTER APLIKASI
+         ===================================================================== -->
+    <footer class="relative z-10 bg-green-900 text-green-100 border-t-4 border-yellow-400 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-base">
+            <div>
+                <strong class="text-yellow-300">Media Pembelajaran Bahasa Indonesia Kelas 8</strong> • SMPS NURUL FITRI
+            </div>
+            <div class="text-sm text-green-200">
+                Dikembangkan oleh <strong>Adit Ardiansyah, S.Pd</strong> © 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA APLIKASI, BANK 45 SOAL KUIS & 30 ITEM DRAG AND DROP
+         ===================================================================== -->
+    <script>
+        /* =========================================================================
+           1. FUNGSI NOTIFIKASI TOAST (PENGGANTI ALERT AGAR RAMAH ANAK)
+           ========================================================================= */
+        let timerToast = null;
+        function tampilkanPesan(pesan, tipe = 'info') {
+            const toast = document.getElementById('kotak-pesan-toast');
+            const teks = document.getElementById('teks-toast');
+            const ikon = document.getElementById('ikon-toast');
+
+            teks.textContent = pesan;
+            if (tipe === 'sukses') {
+                ikon.className = 'fas fa-check-circle text-yellow-300 text-2xl';
+            } else if (tipe === 'peringatan') {
+                ikon.className = 'fas fa-exclamation-triangle text-amber-300 text-2xl';
+            } else {
+                ikon.className = 'fas fa-info-circle text-yellow-300 text-2xl';
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(timerToast);
+            timerToast = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        /* =========================================================================
+           2. PENGONTROL SUASANA WAKTU (PAGI / SENJA / MALAM)
+           ========================================================================= */
+        function ubahSuasana(waktu) {
+            const body = document.body;
+            const matahari = document.getElementById('svg-matahari');
+            const bulan = document.getElementById('svg-bulan');
+            const bintang = document.getElementById('wadah-bintang');
+
+            // Reset kelas tema pada body
+            body.classList.remove('tema-pagi', 'tema-senja', 'tema-malam');
+            body.classList.add('tema-' + waktu);
+
+            // Reset gaya semua tombol suasana
+            ['pagi', 'senja', 'malam'].forEach(w => {
+                const btn = document.getElementById('btn-suasana-' + w);
+                if (w === waktu) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-sm font-bold bg-yellow-400 text-green-950 shadow transition flex items-center gap-1.5';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-sm font-bold text-white hover:bg-green-700 transition flex items-center gap-1.5';
+                }
+            });
+
+            // Atur elemen langit (matahari, bulan, bintang)
+            if (waktu === 'pagi') {
+                matahari.classList.remove('hidden');
+                bulan.classList.add('hidden');
+                bintang.classList.add('hidden');
+            } else if (waktu === 'senja') {
+                matahari.classList.remove('hidden');
+                bulan.classList.add('hidden');
+                bintang.classList.add('hidden');
+            } else if (waktu === 'malam') {
+                matahari.classList.add('hidden');
+                bulan.classList.remove('hidden');
+                bintang.classList.remove('hidden');
+            }
+        }
+
+        /* =========================================================================
+           3. NAVIGASI TAB SINGLE PAGE APPLICATION (SPA) & SUB-TAB MATERI
+           ========================================================================= */
+        function bukaTab(namaTab) {
+            // Sembunyikan semua halaman tab
+            document.querySelectorAll('.halaman-tab').forEach(sec => {
+                sec.classList.remove('aktif');
+            });
+
+            // Tampilkan tab yang dipilih
+            const target = document.getElementById('tab-' + namaTab);
+            if (target) target.classList.add('aktif');
+
+            // Perbarui tampilan tombol navigasi aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === namaTab) {
+                    btn.className = 'nav-btn aktif-tab shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-yellow-400 text-green-950 shadow-md border-2 border-white transition transform hover:scale-105';
+                } else {
+                    btn.className = 'nav-btn shrink-0 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 bg-green-800/80 text-white hover:bg-yellow-300 hover:text-green-950 border-2 border-transparent transition';
+                }
+            });
+
+            // Gulir halus ke atas saat berpindah menu
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function bukaSubMateri(idSub) {
+            document.querySelectorAll('.konten-sub-materi').forEach(el => el.classList.add('hidden'));
+            document.getElementById(idSub).classList.remove('hidden');
+
+            document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+                if (btn.id === 'btn-' + idSub) {
+                    btn.className = 'sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-green-700 text-white shadow transition';
+                } else {
+                    btn.className = 'sub-materi-btn px-4 py-2.5 rounded-xl font-bold text-base bg-white text-green-900 hover:bg-yellow-200 transition';
+                }
+            });
+        }
+
+        /* =========================================================================
+           4. DATA BANK SOAL KUIS INTERAKTIF (45 SOAL LENGKAP KELAS 8)
+           ========================================================================= */
+        const bankSoalKuis = [
+            {
+                kategori: "Pengertian",
+                tanya: "1. Teks yang bertujuan membujuk dan mendorong khalayak ramai agar tertarik pada barang dan jasa yang ditawarkan disebut ....",
+                pilihan: ["A. Slogan", "B. Iklan", "C. Poster", "D. Pengumuman resmi"],
+                kunci: 1,
+                bahas: "Iklan adalah pemberitahuan atau pesan persuasif yang bertujuan membujuk khalayak agar tertarik menggunakan barang atau jasa yang ditawarkan."
+            },
+            {
+                kategori: "Pengertian",
+                tanya: "2. Perkataan atau kalimat pendek yang menarik, mencolok, dan mudah diingat untuk menjelaskan tujuan suatu ideologi atau kampanye disebut ....",
+                pilihan: ["A. Poster", "B. Iklan niaga", "C. Slogan", "D. Baliho"],
+                kunci: 2,
+                bahas: "Slogan mengutamakan kepadatan kata-kata singkat dan mudah diingat sebagai semboyan atau prinsip."
+            },
+            {
+                kategori: "Pengertian",
+                tanya: "3. Plakat yang memadukan unsur gambar dan kata-kata singkat serta dipajang di tempat-tempat umum disebut ....",
+                pilihan: ["A. Poster", "B. Slogan", "C. Iklan radio", "D. Tajuk rencana"],
+                kunci: 0,
+                bahas: "Poster adalah media publikasi yang terdiri atas tulisan, gambar, atau kombinasi keduanya yang dipasang di tempat umum."
+            },
+            {
+                kategori: "Perbedaan Unsur",
+                tanya: "4. Perbedaan paling mendasar antara slogan dengan poster terletak pada ....",
+                pilihan: ["A. Slogan selalu dipasang di jalan raya, sedangkan poster di buku", "B. Slogan mengutamakan kekuatan kata-kata singkat, sedangkan poster memadukan gambar dan kata-kata", "C. Slogan bertujuan mencari keuntungan, sedangkan poster tidak", "D. Poster memiliki unsur gerak dan suara, sedangkan slogan tidak"],
+                kunci: 1,
+                bahas: "Slogan berfokus pada kalimat pendek yang kuat maknanya (sering tanpa gambar), sedangkan poster mengandalkan visual gambar dan teks."
+            },
+            {
+                kategori: "Perbedaan Unsur",
+                tanya: "5. Unsur gerak dan suara hanya dapat ditemukan pada jenis media ....",
+                pilihan: ["A. Poster dinding sekolah", "B. Slogan pada spanduk kain", "C. Iklan media elektronik seperti televisi dan video digital", "D. Iklan baris di surat kabar"],
+                kunci: 2,
+                bahas: "Iklan televisi dan media digital mampu menggabungkan empat unsur sekaligus: gambar, kata-kata, gerak, dan suara."
+            },
+            {
+                kategori: "Klasifikasi",
+                tanya: "6. Perhatikan kalimat berikut: 'Sekali Merdeka, Tetap Merdeka!' Kalimat tersebut termasuk ke dalam jenis ....",
+                pilihan: ["A. Iklan layanan masyarakat", "B. Slogan perjuangan", "C. Poster niaga", "D. Iklan pemberitahuan"],
+                kunci: 1,
+                bahas: "Kalimat tersebut merupakan semboyan perjuangan yang singkat, padat, dan membangkitkan semangat (slogan)."
+            },
+            {
+                kategori: "Jenis Iklan",
+                tanya: "7. Iklan yang berisi ajakan untuk menghemat penggunaan energi listrik dan menjaga kebersihan sungai termasuk jenis ....",
+                pilihan: ["A. Iklan niaga", "B. Iklan permintaan", "C. Iklan layanan masyarakat", "D. Iklan penawaran jasa"],
+                kunci: 2,
+                bahas: "Iklan layanan masyarakat bersifat nonkomersial dan bertujuan memberikan edukasi serta kesadaran sosial kepada publik."
+            },
+            {
+                kategori: "Jenis Iklan",
+                tanya: "8. Perhatikan teks berikut: 'Dicari segera tenaga pustakawan, lulusan D3 Perpustakaan, jujur dan teliti. Hubungi 0812-XXXX.' Teks tersebut termasuk iklan ....",
+                pilihan: ["A. Pemberitahuan", "B. Permintaan", "C. Layanan masyarakat", "D. Slogan"],
+                kunci: 1,
+                bahas: "Iklan lowongan pekerjaan termasuk kategori iklan permintaan karena pihak pemasang meminta/membutuhkan tenaga kerja."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "9. Kalimat pada iklan, slogan, dan poster yang berisi ajakan atau perintah halus agar pembaca melakukan sesuatu disebut kalimat ....",
+                pilihan: ["A. Deklaratif", "B. Interogatif", "C. Imperatif", "D. Eksklamatif"],
+                kunci: 2,
+                bahas: "Kalimat imperatif adalah kalimat yang menyatakan perintah, larangan, atau ajakan (ditandai kata ayo, mari, jagalah, dll.)."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "10. Manakah di bawah ini yang merupakan contoh kalimat persuasif dalam iklan produk?",
+                pilihan: ["A. Harga buku tulis ini lima ribu rupiah per buah.", "B. Wujudkan tulisan rapi dan nyaman dengan Pena Lancar Jaya!", "C. Toko alat tulis itu buka pukul delapan pagi.", "D. Siapa yang membeli buku tulis di koperasi sekolah?"],
+                kunci: 1,
+                bahas: "Kalimat B membujuk dan meyakinkan pembaca mengenai manfaat positif menggunakan produk tersebut."
+            },
+            {
+                kategori: "Struktur Iklan",
+                tanya: "11. Bagian paling atas pada iklan cetak yang ditulis dengan ukuran huruf besar dan mencolok untuk menarik perhatian pembaca pertama kali disebut ....",
+                pilihan: ["A. Subjudul", "B. Judul (Headline)", "C. Testimoni", "D. Justifikasi"],
+                kunci: 1,
+                bahas: "Judul (headline) berfungsi menangkap perhatian pembaca dalam hitungan detik pertama."
+            },
+            {
+                kategori: "Struktur Iklan",
+                tanya: "12. Pencantuman label 'Halal MUI' atau 'Teruji Klinis BPOM' pada iklan makanan sehat berfungsi sebagai ....",
+                pilihan: ["A. Judul utama", "B. Justifikasi (bukti kepercayaan)", "C. Slogan penutup", "D. Kalimat tanya"],
+                kunci: 1,
+                bahas: "Justifikasi adalah bagian iklan yang memberikan bukti otentik agar konsumen percaya terhadap keamanan dan kualitas produk."
+            },
+            {
+                kategori: "Unsur Komunikasi",
+                tanya: "13. Dalam unsur pembentuk iklan, pihak yang berinisiatif dan membiayai penyampaian pesan iklan disebut ....",
+                pilihan: ["A. Penerima", "B. Media", "C. Sumber (pemasang iklan)", "D. Efek"],
+                kunci: 2,
+                bahas: "Sumber adalah pihak pemasang iklan yang memiliki pesan untuk disampaikan kepada khalayak."
+            },
+            {
+                kategori: "Unsur Komunikasi",
+                tanya: "14. Setelah melihat iklan kampanye 'Stop Buang Sampah ke Sungai', warga desa mulai bergotong royong membersihkan selokan. Perubahan perilaku warga tersebut disebut unsur ....",
+                pilihan: ["A. Media", "B. Sumber", "C. Efek (dampak)", "D. Subjudul"],
+                kunci: 2,
+                bahas: "Efek adalah perubahan sikap, pola pikir, atau perilaku yang terjadi pada penerima setelah menerima pesan iklan."
+            },
+            {
+                kategori: "Analisis Slogan",
+                tanya: "15. Makna yang tepat dari slogan 'Buku adalah Jendela Dunia' adalah ....",
+                pilihan: ["A. Buku harus diletakkan di dekat jendela rumah", "B. Dengan membaca buku, kita dapat mengetahui berbagai ilmu dan wawasan luas di seluruh dunia", "C. Dunia ini berbentuk seperti lembaran buku", "D. Membeli buku hanya bisa dilakukan di toko besar"],
+                kunci: 1,
+                bahas: "Slogan tersebut bermakna kiasan bahwa membaca buku membuka wawasan dan pengetahuan kita tentang dunia."
+            },
+            {
+                kategori: "Analisis Poster",
+                tanya: "16. Tempat pemasangan poster yang paling strategis agar mudah dibaca oleh target audiens pelajar adalah ....",
+                pilihan: ["A. Di dalam laci meja guru", "B. Di majalah dinding (mading) dan koridor utama sekolah", "C. Di gudang penyimpanan peralatan olahraga", "D. Di halaman belakang buku catatan pribadi"],
+                kunci: 1,
+                bahas: "Poster harus dipajang di tempat umum yang ramai dilalui sasaran pembacanya, seperti mading atau koridor sekolah."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "17. Perhatikan slogan berikut: 'Sekolah Bersih, Belajar Pun Jernih!' Kelebihan kebahasaan pada slogan tersebut adalah ....",
+                pilihan: ["A. Menggunakan bahasa asing yang sulit", "B. Memiliki persamaan bunyi (rima) sehingga enak didengar dan mudah diingat", "C. Berisi penjelasan panjang lebar", "D. Menggunakan kalimat tanya retoris"],
+                kunci: 1,
+                bahas: "Kata 'bersih' dan 'jernih' memiliki rima yang selaras sehingga mudah diingat oleh siswa."
+            },
+            {
+                kategori: "Etika Iklan",
+                tanya: "18. Salah satu syarat etika penulisan iklan yang baik adalah berkesan positif, artinya ....",
+                pilihan: ["A. Menjelek-jelekkan produk merek lain agar produk sendiri laku", "B. Menunjukkan keunggulan produk sendiri secara jujur tanpa menjatuhkan pihak lain", "C. Memberikan janji palsu kepada pembeli", "D. Menggunakan huruf yang sangat kecil untuk syarat dan ketentuan"],
+                kunci: 1,
+                bahas: "Iklan yang santun dan positif fokus menonjolkan manfaat produknya sendiri tanpa merendahkan pesaing."
+            },
+            {
+                kategori: "Analisis Teks",
+                tanya: "19. Perhatikan kutipan berikut: 'Gunakan helm berstandar SNI demi keselamatan berkendara. Ingat, keluarga menanti di rumah!' Kutipan tersebut paling tepat digunakan untuk ....",
+                pilihan: ["A. Iklan niaga penjualan sepeda motor", "B. Iklan layanan masyarakat tentang keselamatan lalu lintas", "C. Slogan lomba balap sepeda", "D. Iklan pemberitahuan kehilangan helm"],
+                kunci: 1,
+                bahas: "Pesan tersebut mengimbau masyarakat mematuhi aturan keselamatan berkendara demi keselamatan jiwa (ILM)."
+            },
+            {
+                kategori: "Jenis Iklan",
+                tanya: "20. Iklan pada surat kabar yang hanya terdiri atas beberapa baris kalimat singkat dengan singkatan kata untuk menghemat biaya disebut ....",
+                pilihan: ["A. Iklan display", "B. Iklan baris", "C. Iklan advertorial", "D. Baliho digital"],
+                kunci: 1,
+                bahas: "Iklan baris adalah iklan kecil di koran yang terdiri dari beberapa baris dan menggunakan singkatan kata."
+            },
+            {
+                kategori: "Analisis Poster",
+                tanya: "21. Dalam membuat poster bertema 'Hemat Energi Listrik', ilustrasi gambar yang paling sesuai untuk mendukung teks adalah ....",
+                pilihan: ["A. Gambar orang sedang menyalakan semua lampu di siang hari", "B. Gambar tangan menekan sakelar lampu untuk mematikannya disertai ikon bumi tersenyum", "C. Gambar tumpukan sampah plastik di tepi pantai", "D. Gambar anak sedang bermain bola di lapangan"],
+                kunci: 1,
+                bahas: "Gambar dalam poster harus selaras dan memperkuat pesan teks yang disampaikan."
+            },
+            {
+                kategori: "Struktur Iklan",
+                tanya: "22. Bagian iklan yang berisi informasi nomor telepon, alamat toko, atau tautan pemesanan disebut ....",
+                pilihan: ["A. Headline", "B. Body copy", "C. Call to Action (kontak/ajakan bertindak)", "D. Ilustrasi latar"],
+                kunci: 2,
+                bahas: "Call to Action (CTA) mengarahkan pembaca tentang langkah konkret yang harus dilakukan setelah tertarik pada iklan."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "23. Penggunaan kata ganti 'kita' dalam slogan 'Kebersihan Lingkungan adalah Tanggung Jawab Kita Bersama' bertujuan untuk ....",
+                pilihan: ["A. Menyalahkan pembaca atas sampah yang berserakan", "B. Menciptakan rasa kebersamaan dan keterlibatan antara pembuat pesan dan pembaca", "C. Menunjukkan bahwa hanya pembuat slogan yang bertugas membersihkan", "D. Memperpanjang kalimat agar terlihat rumit"],
+                kunci: 1,
+                bahas: "Kata ganti orang pertama jamak 'kita' merangkul pembaca agar merasa memiliki tanggung jawab bersama."
+            },
+            {
+                kategori: "Analisis Pesan",
+                tanya: "24. Perhatikan teks berikut: 'Jangan biarkan gadget menjauhkan yang dekat. Mari mengobrol hangat bersama keluarga!' Pesan tersirat dari teks tersebut adalah ....",
+                pilihan: ["A. Melarang siswa memiliki telepon genggam selamanya", "B. Mengingatkan agar tidak berlebihan bermain gawai sehingga melupakan komunikasi langsung dengan keluarga", "C. Mempromosikan merek telepon genggam terbaru", "D. Mengajak warga membeli televisi baru"],
+                kunci: 1,
+                bahas: "Pesan tersebut mengingatkan pentingnya menjaga kehangatan komunikasi tatap muka di tengah penggunaan gawai."
+            },
+            {
+                kategori: "Klasifikasi",
+                tanya: "25. Manakah di antara pernyataan berikut yang BUKAN merupakan ciri poster yang baik?",
+                pilihan: ["A. Perpaduan warna kontras dan menarik perhatian", "B. Kalimat singkat, padat, dan jelas terbaca dari jarak jauh", "C. Memuat paragraf cerita sepanjang tiga halaman penuh", "D. Gambar relevan dengan tema yang diangkat"],
+                kunci: 2,
+                bahas: "Poster tidak boleh berisi teks paragraf yang terlalu panjang karena orang membacanya sambil lalu."
+            },
+            {
+                kategori: "Analisis Slogan",
+                tanya: "26. Sebuah organisasi pecinta alam di SMP ingin membuat semboyan kegiatan penghijauan. Slogan yang paling tepat adalah ....",
+                pilihan: ["A. Dijual bibit pohon mangga manis harga terjangkau.", "B. Hijaukan Bumiku, Lestarikan Masa Depanku!", "C. Koperasi sekolah menyediakan seragam pramuka lengkap.", "D. Diharapkan kehadiran seluruh pengurus OSIS pukul 13.00 WIB."],
+                kunci: 1,
+                bahas: "Pilihan B merupakan kalimat singkat, berima, dan penuh semangat pelestarian lingkungan (slogan)."
+            },
+            {
+                kategori: "Jenis Iklan",
+                tanya: "27. Iklan yang memadukan unsur berita jurnalistik sehingga pembaca merasa sedang membaca artikel informatif padahal berisi promosi produk disebut iklan ....",
+                pilihan: ["A. Baris", "B. Advertorial", "C. Pengumuman duka", "D. Spanduk"],
+                kunci: 1,
+                bahas: "Advertorial adalah bentuk periklanan yang disajikan dengan gaya bahasa jurnalistik atau artikel berita."
+            },
+            {
+                kategori: "Evaluasi Teks",
+                tanya: "28. Perhatikan slogan berikut: 'Pemuda Hebat, Jauhi Narkoba, Raih Cita-Cita!' Kata kerja imperatif (perintah/larangan) pada slogan tersebut adalah ....",
+                pilihan: ["A. Pemuda", "B. Hebat", "C. Jauhi dan Raih", "D. Narkoba"],
+                kunci: 2,
+                bahas: "'Jauhi' (larangan) dan 'Raih' (perintah/ajakan) merupakan bentuk verba imperatif."
+            },
+            {
+                kategori: "Unsur Komunikasi",
+                tanya: "29. Ketika seorang siswa mengklik tautan pendaftaran lomba setelah melihat poster digital di media sosial sekolah, tindakan siswa tersebut disebut ....",
+                pilihan: ["A. Sumber pesan", "B. Umpan balik (feedback)", "C. Media cetak", "D. Judul iklan"],
+                kunci: 1,
+                bahas: "Umpan balik adalah respons langsung yang diberikan penerima kepada pemasang iklan/poster."
+            },
+            {
+                kategori: "Perbedaan Unsur",
+                tanya: "30. Persamaan utama antara iklan, slogan, dan poster adalah ketiganya sama-sama bersifat ....",
+                pilihan: ["A. Naratif (menceritakan kisah fiksi)", "B. Persuasif (membujuk atau memengaruhi khalayak)", "C. Prosedural (langkah-langkah memasak)", "D. Deskriptif ilmiah murni"],
+                kunci: 1,
+                bahas: "Ketiga jenis teks tersebut sama-sama bertujuan memengaruhi, membujuk, atau mengajak khalayak."
+            },
+            {
+                kategori: "Analisis Teks",
+                tanya: "31. Perhatikan iklan berikut: 'Susu Segar Sehatku! Kaya kalsium dan vitamin D untuk pertumbuhan tulang anak Indonesia.' Sasaran utama iklan tersebut adalah ....",
+                pilihan: ["A. Para lansia di panti jompo", "B. Orang tua dan anak-anak usia pertumbuhan", "C. Mekanik bengkel kendaraan", "D. Petani padi di sawah"],
+                kunci: 1,
+                bahas: "Frasa 'untuk pertumbuhan tulang anak Indonesia' menunjukkan sasaran produk adalah anak-anak dan orang tua."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "32. Kalimat iklan yang paling efektif untuk menawarkan jasa bimbingan belajar adalah ....",
+                pilihan: ["A. Tempat les ini memiliki lima ruangan kelas dan dua kamar mandi di lantai bawah.", "B. Belajar Jadi Mudah & Menyenangkan! Raih Nilai Terbaikmu Bersama Bimbel Cerdas.", "C. Kami membuka pendaftaran setiap hari Senin sampai Sabtu.", "D. Banyak siswa yang datang ke tempat kami setiap sore."],
+                kunci: 1,
+                bahas: "Kalimat B singkat, menjanjikan solusi positif, dan mengajak siswa meraih prestasi."
+            },
+            {
+                kategori: "Analisis Poster",
+                tanya: "33. Pada poster kesehatan bertema 'Cuci Tangan Pakai Sabun (CTPS)', urutan informasi visual yang paling logis adalah ....",
+                pilihan: ["A. Judul ajakan -> Langkah-langkah mencuci tangan bergambar -> Manfaat hidup sehat", "B. Daftar harga sabun -> Alamat pabrik -> Nomor telepon direktur", "C. Riwayat penemu sabun -> Rumus kimia sabun -> Tabel periodik", "D. Cerita pendek tentang anak sakit -> Puisi tentang air"],
+                kunci: 0,
+                bahas: "Poster edukasi yang efektif menyajikan judul menarik, panduan visual singkat, dan pesan manfaatnya."
+            },
+            {
+                kategori: "Klasifikasi",
+                tanya: "34. 'Bersatu Kita Teguh, Bercerai Kita Runtuh.' Ungkapan tersebut merupakan contoh ....",
+                pilihan: ["A. Iklan komersial", "B. Slogan persatuan", "C. Poster kegiatan lomba", "D. Iklan baris"],
+                kunci: 1,
+                bahas: "Semboyan tersebut sangat terkenal sebagai slogan yang menekankan pentingnya persatuan dan kesatuan."
+            },
+            {
+                kategori: "Analisis Iklan",
+                tanya: "35. Mengapa iklan di radio sangat mengandalkan intonasi suara, musik latar, dan efek bunyi?",
+                pilihan: ["A. Karena radio tidak dapat menampilkan gambar dan tulisan", "B. Karena pendengar radio tidak suka mendengar kata-kata", "C. Karena biaya siaran radio paling mahal", "D. Karena radio hanya diputar pada malam hari"],
+                kunci: 0,
+                bahas: "Radio adalah media auditif (hanya suara), sehingga kekuatan vokal dan efek suara menjadi kunci daya tariknya."
+            },
+            {
+                kategori: "Evaluasi Teks",
+                tanya: "36. Perhatikan kalimat berikut: 'Ayo, biasakan sarapan bergizi sebelum berangkat ke sekolah!' Kata yang menunjukkan ajakan pada kalimat tersebut adalah ....",
+                pilihan: ["A. Biasakan", "B. Ayo", "C. Sebelum", "D. Sekolah"],
+                kunci: 1,
+                bahas: "Kata 'Ayo' merupakan partikel/kata seru yang secara langsung menyatakan ajakan."
+            },
+            {
+                kategori: "Struktur Iklan",
+                tanya: "37. Penjelasan rinci mengenai keunggulan bahan, ukuran, dan harga promo pada sebuah iklan termasuk bagian ....",
+                pilihan: ["A. Tubuh iklan (Body copy)", "B. Judul utama (Headline)", "C. Logo perusahaan", "D. Catatan kaki"],
+                kunci: 0,
+                bahas: "Tubuh iklan (body copy) menguraikan informasi inti atau detail keunggulan produk yang ditawarkan."
+            },
+            {
+                kategori: "Analisis Poster",
+                tanya: "38. Pemilihan warna huruf kuning cerah di atas latar belakang hijau tua pada sebuah poster bertujuan agar ....",
+                pilihan: ["A. Tulisan sulit dibaca oleh orang yang melintas", "B. Menciptakan kontras warna yang tinggi sehingga tulisan mudah terbaca dari kejauhan", "C. Menghemat tinta pencetakan", "D. Terlihat samar-samar seperti bayangan"],
+                kunci: 1,
+                bahas: "Kontras warna yang kuat (gelap dan terang) membuat teks poster sangat jelas dibaca."
+            },
+            {
+                kategori: "Jenis Iklan",
+                tanya: "39. Spanduk berukuran besar yang dipasang melintang di atas jalan raya untuk mempromosikan acara festival budaya daerah disebut ....",
+                pilihan: ["A. Iklan baris", "B. Spanduk / Baliho", "C. Brosur saku", "D. Katalog produk"],
+                kunci: 1,
+                bahas: "Spanduk dan baliho adalah media reklame luar ruang berukuran besar untuk menjangkau pengguna jalan."
+            },
+            {
+                kategori: "Analisis Slogan",
+                tanya: "40. Slogan berikut yang paling sesuai untuk dipasang di ruang perpustakaan sekolah adalah ....",
+                pilihan: ["A. Beli dua gratis satu khusus hari ini!", "B. Hening adalah emas, membaca adalah jendela ilmu.", "C. Buanglah sampah pada tempatnya!", "D. Hati-hati jalan licin sedang diperbaiki."],
+                kunci: 1,
+                bahas: "Slogan B mengingatkan siswa menjaga ketenangan sekaligus memotivasi gemar membaca di perpustakaan."
+            },
+            {
+                kategori: "Kaidah Kebahasaan",
+                tanya: "41. Kalimat iklan berikut yang menggunakan majas hiperbola (melebih-lebihkan untuk efek dramatis) adalah ....",
+                pilihan: ["A. Sepatu ini terbuat dari bahan kain kanvas pilihan.", "B. Pakai Sabun Wangi Segar, harumnya semerbak menembus awan sepanjang hari!", "C. Tersedia dalam ukuran S, M, L, dan XL.", "D. Kunjungi gerai kami di Jalan Merdeka Nomor 10."],
+                kunci: 1,
+                bahas: "Frasa 'harumnya semerbak menembus awan' merupakan majas hiperbola yang sering dipakai dalam iklan untuk menarik minat."
+            },
+            {
+                kategori: "Analisis Pesan",
+                tanya: "42. Sebuah poster menampilkan gambar bumi yang sedang menangis karena dikelilingi asap pabrik dan tumpukan plastik, dengan tulisan 'Bumi Bukan Warisan Nenek Moyang, Melainkan Titipan Anak Cucu'. Makna poster tersebut adalah ....",
+                pilihan: ["A. Kita bebas mengeksploitasi alam karena bumi milik kita sendiri", "B. Kita wajib menjaga kelestarian bumi agar generasi mendatang tetap dapat hidup layak", "C. Pabrik-pabrik harus segera ditutup seluruhnya", "D. Nenek moyang tidak pernah menjaga lingkungan"],
+                kunci: 1,
+                bahas: "Poster tersebut menggugah kesadaran moral bahwa kelestarian alam harus dijaga demi generasi penerus."
+            },
+            {
+                kategori: "Unsur Komunikasi",
+                tanya: "43. Dalam sebuah iklan di media sosial, kolom komentar tempat warganet menanyakan harga dan memberikan ulasan positif berfungsi sebagai sarana ....",
+                pilihan: ["A. Judul iklan", "B. Umpan balik interaktif", "C. Subjudul", "D. Justifikasi"],
+                kunci: 1,
+                bahas: "Kolom komentar memfasilitasi interaksi dua arah (umpan balik) antara audiens dan pemasang iklan."
+            },
+            {
+                kategori: "Evaluasi Teks",
+                tanya: "44. Perhatikan rancangan slogan berikut: 'Marilah kita bersama-sama menjaga kebersihan lingkungan sekolah kita supaya sekolah kita menjadi bersih dan nyaman untuk belajar.' Perbaikan agar kalimat tersebut menjadi slogan yang efektif adalah ....",
+                pilihan: ["A. Menambahkannya menjadi dua paragraf lagi", "B. Memadatkannya menjadi: 'Sekolah Bersih, Belajar Nyaman!'", "C. Menggantinya dengan daftar piket kelas", "D. Menghapus seluruh tanda baca"],
+                kunci: 1,
+                bahas: "Slogan harus ringkas, padat, dan mudah diingat sehingga kalimat yang bertele-tele perlu dipadatkan."
+            },
+            {
+                kategori: "Sintesis Materi",
+                tanya: "45. Jika OSIS SMPS Nurul Fitri ingin mengajak seluruh siswa mengikuti lomba kebersihan antarkelas dengan menampilkan ilustrasi piala, jadwal lomba, dan syarat penilaian di papan pengumuman sekolah, maka media yang paling tepat dibuat adalah ....",
+                pilihan: ["A. Iklan baris di koran nasional", "B. Poster kegiatan sekolah", "C. Slogan tanpa gambar", "D. Iklan layanan masyarakat di televisi"],
+                kunci: 1,
+                bahas: "Karena memadukan ilustrasi visual (piala), teks informasi singkat (jadwal), dan dipajang di papan pengumuman sekolah, bentuk yang paling tepat adalah poster."
+            }
+        ];
+
+        // State Kuis Interaktif
+        let indeksSoalAktif = 0;
+        let jawabanSiswaKuis = new Array(bankSoalKuis.length).fill(null);
+        let kuisSudahSelesai = false;
+
+        // Render Grid Nomor 1 - 45
+        function renderGridNomorKuis() {
+            const grid = document.getElementById('grid-nomor-kuis');
+            grid.innerHTML = '';
+
+            bankSoalKuis.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                let kelasWarna = 'bg-white border border-slate-300 text-slate-800 hover:bg-green-100';
+
+                if (kuisSudahSelesai) {
+                    if (jawabanSiswaKuis[idx] === bankSoalKuis[idx].kunci) {
+                        kelasWarna = 'bg-emerald-500 text-white border border-emerald-700';
+                    } else {
+                        kelasWarna = 'bg-red-500 text-white border border-red-700';
+                    }
+                } else if (idx === indeksSoalAktif) {
+                    kelasWarna = 'bg-green-600 text-white ring-2 ring-yellow-400 scale-105';
+                } else if (jawabanSiswaKuis[idx] !== null) {
+                    kelasWarna = 'bg-yellow-400 text-green-950 border border-yellow-600';
+                }
+
+                btn.className = `py-1.5 rounded-lg font-bold text-xs sm:text-sm transition ${kelasWarna}`;
+                btn.onclick = () => {
+                    indeksSoalAktif = idx;
+                    renderSoalAktif();
+                };
+                grid.appendChild(btn);
+            });
+
+            // Hitung jumlah soal terjawab
+            const jumlahTerjawab = jawabanSiswaKuis.filter(j => j !== null).length;
+            document.getElementById('kuis-terjawab').textContent = jumlahTerjawab;
+        }
+
+        // Render Soal Aktif
+        function renderSoalAktif() {
+            const soal = bankSoalKuis[indeksSoalAktif];
+            document.getElementById('label-nomor-soal').textContent = `Soal ${indeksSoalAktif + 1} dari ${bankSoalKuis.length}`;
+            document.getElementById('kategori-soal-aktif').textContent = `Kategori: ${soal.kategori}`;
+            document.getElementById('teks-pertanyaan-kuis').textContent = soal.tanya;
+
+            const wadahPilihan = document.getElementById('wadah-pilihan-kuis');
+            wadahPilihan.innerHTML = '';
+
+            soal.pilihan.forEach((teksPilihan, idxPilihan) => {
+                const btn = document.createElement('button');
+                const terpilih = jawabanSiswaKuis[indeksSoalAktif] === idxPilihan;
+
+                let gayaPilihan = 'bg-slate-50 border-2 border-slate-200 hover:border-green-500 hover:bg-green-50 text-slate-800';
+                let ikonStatus = '';
+
+                if (kuisSudahSelesai) {
+                    if (idxPilihan === soal.kunci) {
+                        gayaPilihan = 'bg-emerald-100 border-2 border-emerald-600 text-emerald-950 font-bold';
+                        ikonStatus = '<i class="fas fa-check-circle text-emerald-600 text-xl ml-auto"></i>';
+                    } else if (terpilih && idxPilihan !== soal.kunci) {
+                        gayaPilihan = 'bg-red-100 border-2 border-red-500 text-red-950';
+                        ikonStatus = '<i class="fas fa-times-circle text-red-600 text-xl ml-auto"></i>';
+                    } else {
+                        gayaPilihan = 'bg-slate-50 border border-slate-200 text-slate-500 opacity-75';
+                    }
+                } else if (terpilih) {
+                    gayaPilihan = 'bg-yellow-100 border-2 border-yellow-500 text-green-950 font-bold shadow-sm';
+                    ikonStatus = '<i class="fas fa-check-circle text-green-600 text-xl ml-auto"></i>';
+                }
+
+                btn.className = `w-full text-left p-4 rounded-2xl text-base sm:text-lg transition flex items-center gap-3 ${gayaPilihan}`;
+                btn.innerHTML = `<span>${teksPilihan}</span>${ikonStatus}`;
+                btn.disabled = kuisSudahSelesai;
+                btn.onclick = () => {
+                    jawabanSiswaKuis[indeksSoalAktif] = idxPilihan;
+                    renderSoalAktif();
+                };
+                wadahPilihan.appendChild(btn);
+            });
+
+            // Tampilkan pembahasan jika kuis sudah selesai
+            const kotakBahas = document.getElementById('kotak-pembahasan-kuis');
+            if (kuisSudahSelesai) {
+                kotakBahas.classList.remove('hidden');
+                document.getElementById('teks-pembahasan-kuis').textContent = soal.bahas;
+            } else {
+                kotakBahas.classList.add('hidden');
+            }
+
+            // Atur tombol prev/next
+            document.getElementById('btn-prev-soal').disabled = indeksSoalAktif === 0;
+            document.getElementById('btn-prev-soal').classList.toggle('opacity-50', indeksSoalAktif === 0);
+            document.getElementById('btn-next-soal').disabled = indeksSoalAktif === bankSoalKuis.length - 1;
+            document.getElementById('btn-next-soal').classList.toggle('opacity-50', indeksSoalAktif === bankSoalKuis.length - 1);
+
+            renderGridNomorKuis();
+        }
+
+        function navigasiSoal(arah) {
+            const baru = indeksSoalAktif + arah;
+            if (baru >= 0 && baru < bankSoalKuis.length) {
+                indeksSoalAktif = baru;
+                renderSoalAktif();
+            }
+        }
+
+        function selesaikanKuis() {
+            const belumDijawab = jawabanSiswaKuis.filter(j => j === null).length;
+            if (belumDijawab > 0 && !kuisSudahSelesai) {
+                tampilkanPesan(`Masih ada ${belumDijawab} soal belum dijawab. Yuk lengkapi semua agar nilaimu maksimal!`, 'peringatan');
+                // Arahkan otomatis ke soal pertama yang belum dijawab
+                const pertamaKosong = jawabanSiswaKuis.findIndex(j => j === null);
+                if (pertamaKosong !== -1) {
+                    indeksSoalAktif = pertamaKosong;
+                    renderSoalAktif();
+                }
+                return;
+            }
+
+            kuisSudahSelesai = true;
+            let benar = 0;
+            bankSoalKuis.forEach((soal, idx) => {
+                if (jawabanSiswaKuis[idx] === soal.kunci) benar++;
+            });
+
+            const nilaiAkhir = Math.round((benar / bankSoalKuis.length) * 100);
+            document.getElementById('skor-akhir-kuis').textContent = nilaiAkhir;
+            document.getElementById('jumlah-benar-kuis').textContent = benar;
+
+            let predikat = "Terus Berlatih!";
+            let deskripsi = "Baca kembali materi dan pelajari pembahasan di bawah untuk meningkatkan pemahamanmu.";
+            if (nilaiAkhir >= 90) {
+                predikat = "Istimewa! Bintang Bahasa Indonesia!";
+                deskripsi = "Penguasaanmu terhadap materi Iklan, Slogan, dan Poster sangat luar biasa!";
+            } else if (nilaiAkhir >= 75) {
+                predikat = "Hebat! Sudah Melampaui Kriteria!";
+                deskripsi = "Pemahamanmu sudah sangat baik. Periksa beberapa soal yang keliru untuk menyempurnakannya.";
+            }
+
+            document.getElementById('judul-predikat-kuis').textContent = predikat;
+            document.getElementById('deskripsi-hasil-kuis').textContent = deskripsi;
+            document.getElementById('panel-hasil-kuis').classList.remove('hidden');
+
+            renderSoalAktif();
+            tampilkanPesan(`Kuis selesai! Nilaimu: ${nilaiAkhir}`, 'sukses');
+        }
+
+        function ulangiKuis() {
+            jawabanSiswaKuis = new Array(bankSoalKuis.length).fill(null);
+            kuisSudahSelesai = false;
+            indeksSoalAktif = 0;
+            document.getElementById('panel-hasil-kuis').classList.add('hidden');
+            renderSoalAktif();
+            tampilkanPesan('Kuis telah diatur ulang. Selamat mengerjakan kembali!', 'info');
+        }
+
+        /* =========================================================================
+           5. DATA & LOGIKA DRAG AND DROP (30 PILIHAN DALAM 3 RONDE @10 ITEM)
+           ========================================================================= */
+        const dataDragDrop30 = [
+            // --- RONDE 1 (Item 1 - 10) ---
+            { id: 1, teks: "“Susu Segar Sehatku! Kaya kalsium untuk tulang kuat. Dapatkan di minimarket terdekat!”", kategori: "iklan" },
+            { id: 2, teks: "“Sekali Merdeka, Tetap Merdeka!”", kategori: "slogan" },
+            { id: 3, teks: "Plakat bergambar bumi tersenyum dengan tulisan singkat ‘Hemat Energi Listrik’ di mading sekolah.", kategori: "poster" },
+            { id: 4, teks: "“Buku adalah Jendela Dunia.”", kategori: "slogan" },
+            { id: 5, teks: "Tayangan video berdurasi 30 detik di TV yang mempromosikan sepatu sekolah anti-air beserta harganya.", kategori: "iklan" },
+            { id: 6, teks: "Lembaran bergambar ilustrasi siswa berjabat tangan bertuliskan ‘Stop Bullying di Sekolah Kita’ yang ditempel di dinding kelas.", kategori: "poster" },
+            { id: 7, teks: "“Tiada Hari Tanpa Prestasi, Tiada Ilmu Tanpa Budi Pekerti.”", kategori: "slogan" },
+            { id: 8, teks: "“Dibutuhkan segera guru les matematika SMP. Hubungi WA 0813-XXXX-XXXX.”", kategori: "iklan" },
+            { id: 9, teks: "Lembaran desain visual bergambar mikrofon dan piala untuk mengumumkan Lomba Baca Puisi di papan pengumuman.", kategori: "poster" },
+            { id: 10, teks: "“Pemuda Hebat, Jauhi Narkoba, Raih Cita-Cita!”", kategori: "slogan" },
+
+            // --- RONDE 2 (Item 11 - 20) ---
+            { id: 11, teks: "“Madu Hutan Asli Nusantara, penambah stamina alami. Pesan sekarang gratis ongkir!”", kategori: "iklan" },
+            { id: 12, teks: "“Bersatu Kita Teguh, Bercerai Kita Runtuh.”", kategori: "slogan" },
+            { id: 13, teks: "Gambar tong sampah hijau dan kuning disertai tulisan ‘Pilah Sampahmu Sekarang’ di sudut kantin sekolah.", kategori: "poster" },
+            { id: 14, teks: "Siaran suara di radio yang mengajak warga membayar pajak tepat waktu demi pembangunan daerah.", kategori: "iklan" },
+            { id: 15, teks: "“Satu Pohon Ditanam Hari Ini, Sejuta Napas Segar Esok Hari.”", kategori: "slogan" },
+            { id: 16, teks: "Plakat visual bergambar langkah-langkah mencuci tangan memakai sabun yang dipasang di dekat wastafel sekolah.", kategori: "poster" },
+            { id: 17, teks: "“Bimbel Cerdas Mandiri: Solusi nilai rapor melejit! Daftar bulan ini diskon 30%.”", kategori: "iklan" },
+            { id: 18, teks: "“Sekolah Bersih, Belajar Pun Jernih!”", kategori: "slogan" },
+            { id: 19, teks: "Lembaran visual berilustrasi buku terbang dengan jadwal ‘Festival Literasi SMPS Nurul Fitri’ di gerbang sekolah.", kategori: "poster" },
+            { id: 20, teks: "“Kebersihan adalah Sebagian dari Iman.”", kategori: "slogan" },
+
+            // --- RONDE 3 (Item 21 - 30) ---
+            { id: 21, teks: "“Dijual cepat sepeda lipat kondisi mulus terawat, harga nego. Hubungi Pak Budi.”", kategori: "iklan" },
+            { id: 22, teks: "“Hemat Pangkal Kaya, Rajin Pangkal Pandai.”", kategori: "slogan" },
+            { id: 23, teks: "Gambar paru-paru sehat berwarna cerah dengan teks ‘Katakan Tidak pada Asap Rokok’ di ruang UKS.", kategori: "poster" },
+            { id: 24, teks: "“Kripik Singkong Gurihku! Renyah di setiap gigitan, tersedia rasa balado dan keju.”", kategori: "iklan" },
+            { id: 25, teks: "“Tubuh Sehat Jiwa Kuat, Belajar Pun Makin Semangat!”", kategori: "slogan" },
+            { id: 26, teks: "Plakat bergambar peta jalur evakuasi gempa bumi dengan tanda panah hijau yang ditempel di koridor sekolah.", kategori: "poster" },
+            { id: 27, teks: "Iklan kolom di koran yang memberitahukan perubahan jadwal pelayanan perpustakaan daerah.", kategori: "iklan" },
+            { id: 28, teks: "“Budayakan Antre demi Kenyamanan Bersama.”", kategori: "slogan" },
+            { id: 29, teks: "Lembaran bergambar keran air menetes dan bola dunia bertuliskan ‘Tutup Keran, Selamatkan Air Bersih’ di kamar mandi sekolah.", kategori: "poster" },
+            { id: 30, teks: "“Gunakan Helm SNI! Ingat, Keluarga Menanti di Rumah.” (Tayangan layanan masyarakat di layar digital).", kategori: "iklan" }
+        ];
+
+        // State Drag & Drop
+        let rondeDD = 0; // 0, 1, 2 (masing-masing 10 item)
+        let penempatanDD = {}; // { idItem: 'bank' | 'iklan' | 'slogan' | 'poster' }
+        let statusCekDD = {};  // { idItem: true | false | undefined }
+        let idItemTerpilihTap = null; // Untuk dukungan tap/klik di perangkat layar sentuh
+
+        // Inisialisasi posisi awal semua 30 item di 'bank'
+        dataDragDrop30.forEach(item => {
+            penempatanDD[item.id] = 'bank';
+        });
+
+        function gantiRondeDD(indeksRonde) {
+            rondeDD = indeksRonde;
+            idItemTerpilihTap = null;
+
+            [0, 1, 2].forEach(r => {
+                const btn = document.getElementById('btn-ronde-' + r);
+                if (r === rondeDD) {
+                    btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-green-700 text-white shadow';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-white border border-green-400 text-green-900';
+                }
+            });
+
+            document.getElementById('judul-ronde-aktif').textContent = `Ronde ${rondeDD + 1} (Item ${rondeDD * 10 + 1}–${(rondeDD + 1) * 10})`;
+            renderDragDrop();
+        }
+
+        function buatElemenKartuDD(item) {
+            const div = document.createElement('div');
+            div.id = 'dd-item-' + item.id;
+            div.draggable = true;
+
+            let kelasStatus = 'bg-white border-2 border-green-300 hover:border-yellow-500 text-slate-800';
+            let lencanaHasil = '';
+
+            if (statusCekDD[item.id] === true) {
+                kelasStatus = 'bg-emerald-100 border-2 border-emerald-600 text-emerald-950';
+                lencanaHasil = '<span class="inline-block mt-1 text-xs font-extrabold text-emerald-700"><i class="fas fa-check-circle"></i> Tepat!</span>';
+            } else if (statusCekDD[item.id] === false) {
+                kelasStatus = 'bg-red-100 border-2 border-red-500 text-red-950';
+                lencanaHasil = '<span class="inline-block mt-1 text-xs font-extrabold text-red-700"><i class="fas fa-times-circle"></i> Kurang tepat, coba pindahkan!</span>';
+            }
+
+            if (idItemTerpilihTap === item.id) {
+                kelasStatus += ' terpilih-tap';
+            }
+
+            div.className = `item-drag p-3.5 rounded-2xl shadow-sm text-sm sm:text-base font-semibold ${kelasStatus}`;
+            div.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <span class="bg-green-700 text-white text-xs font-bold px-2 py-0.5 rounded-md shrink-0">#${item.id}</span>
+                    <div>
+                        <p>${item.teks}</p>
+                        ${lencanaHasil}
+                    </div>
+                </div>
+            `;
+
+            // Event Drag HTML5
+            div.ondragstart = (e) => {
+                e.dataTransfer.setData('text/plain', item.id);
+                idItemTerpilihTap = item.id;
+            };
+
+            // Event Tap/Klik untuk mobile & kemudahan pengguna
+            div.onclick = (e) => {
+                e.stopPropagation();
+                if (idItemTerpilihTap === item.id) {
+                    idItemTerpilihTap = null;
+                } else {
+                    idItemTerpilihTap = item.id;
+                    tampilkanPesan(`Kartu #${item.id} dipilih. Sekarang ketuk kotak IKLAN, SLOGAN, atau POSTER!`, 'info');
+                }
+                renderDragDrop();
+            };
+
+            return div;
+        }
+
+        function renderDragDrop() {
+            const bank = document.getElementById('bank-kartu-dd');
+            const zonaIklan = document.getElementById('zona-iklan');
+            const zonaSlogan = document.getElementById('zona-slogan');
+            const zonaPoster = document.getElementById('zona-poster');
+
+            bank.innerHTML = '';
+            zonaIklan.innerHTML = '';
+            zonaSlogan.innerHTML = '';
+            zonaPoster.innerHTML = '';
+
+            // Ambil 10 item untuk ronde aktif
+            const mulai = rondeDD * 10;
+            const itemRonde = dataDragDrop30.slice(mulai, mulai + 10);
+
+            itemRonde.forEach(item => {
+                const posisi = penempatanDD[item.id];
+                const el = buatElemenKartuDD(item);
+
+                if (posisi === 'bank') bank.appendChild(el);
+                else if (posisi === 'iklan') zonaIklan.appendChild(el);
+                else if (posisi === 'slogan') zonaSlogan.appendChild(el);
+                else if (posisi === 'poster') zonaPoster.appendChild(el);
+            });
+
+            // Hitung total skor benar dari keseluruhan 30 item
+            let totalBenar = 0;
+            dataDragDrop30.forEach(item => {
+                if (statusCekDD[item.id] === true) totalBenar++;
+            });
+            document.getElementById('dd-total-benar').textContent = totalBenar;
+        }
+
+        function izinkanDrop(e) {
+            e.preventDefault();
+            if (e.currentTarget.classList.contains('zona-drop')) {
+                e.currentTarget.classList.add('drag-over');
+            }
+        }
+
+        function keluarDrag(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function lepasKeZona(e, kategoriTujuan) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const idItem = parseInt(e.dataTransfer.getData('text/plain')) || idItemTerpilihTap;
+            if (idItem) {
+                penempatanDD[idItem] = kategoriTujuan;
+                delete statusCekDD[idItem]; // Reset status cek saat dipindah
+                idItemTerpilihTap = null;
+                renderDragDrop();
+            }
+        }
+
+        function lepasKeBank(e) {
+            e.preventDefault();
+            const idItem = parseInt(e.dataTransfer.getData('text/plain')) || idItemTerpilihTap;
+            if (idItem) {
+                penempatanDD[idItem] = 'bank';
+                delete statusCekDD[idItem];
+                idItemTerpilihTap = null;
+                renderDragDrop();
+            }
+        }
+
+        // Dukungan Tap/Klik kotak kategori setelah memilih kartu
+        function klikZonaDrop(kategoriTujuan) {
+            if (idItemTerpilihTap !== null) {
+                penempatanDD[idItemTerpilihTap] = kategoriTujuan;
+                delete statusCekDD[idItemTerpilihTap];
+                idItemTerpilihTap = null;
+                renderDragDrop();
+            }
+        }
+
+        function cekJawabanRondeDD() {
+            const mulai = rondeDD * 10;
+            const itemRonde = dataDragDrop30.slice(mulai, mulai + 10);
+            let belumDitempatkan = 0;
+            let benarRonde = 0;
+
+            itemRonde.forEach(item => {
+                if (penempatanDD[item.id] === 'bank') {
+                    belumDitempatkan++;
+                } else {
+                    const isBenar = penempatanDD[item.id] === item.kategori;
+                    statusCekDD[item.id] = isBenar;
+                    if (isBenar) benarRonde++;
+                }
+            });
+
+            renderDragDrop();
+
+            if (belumDitempatkan > 0) {
+                tampilkanPesan(`Masih ada ${belumDitempatkan} kartu di bank pernyataan ronde ini. Tempatkan semua dulu ya!`, 'peringatan');
+            } else if (benarRonde === 10) {
+                tampilkanPesan(`Sempurna! Semua 10 kartu pada Ronde ${rondeDD + 1} benar!`, 'sukses');
+            } else {
+                tampilkanPesan(`Kamu berhasil menjawab benar ${benarRonde} dari 10 kartu pada Ronde ${rondeDD + 1}. Yuk perbaiki yang merah!`, 'info');
+            }
+        }
+
+        function resetRondeDD() {
+            const mulai = rondeDD * 10;
+            const itemRonde = dataDragDrop30.slice(mulai, mulai + 10);
+            itemRonde.forEach(item => {
+                penempatanDD[item.id] = 'bank';
+                delete statusCekDD[item.id];
+            });
+            idItemTerpilihTap = null;
+            renderDragDrop();
+            tampilkanPesan(`Ronde ${rondeDD + 1} berhasil direset.`, 'info');
+        }
+
+        /* =========================================================================
+           6. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+           ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSoalAktif();
+            renderDragDrop();
+        });
+    </script>
+</body>
+</html>
